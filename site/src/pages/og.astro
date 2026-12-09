@@ -1,19 +1,67 @@
 ---
 // Source for the 1200×630 social card at public/og.png (see README to regenerate).
 import Base from '../layouts/Base.astro';
-import Desktop from '../components/Desktop.astro';
+import Note, { type Task } from '../components/Note.astro';
+import Icon from '../components/Icon.astro';
+import { groceryTasks } from '../data/site';
+
+const week: Task[] = [
+  { t: 'Write release notes', done: true },
+  { t: 'Record the demo' },
+  { t: 'Trim the intro', l: 1, done: true },
+  { t: 'Export at <strong>1080p</strong>', l: 1 },
+  { t: 'Tag <code>v0.12.0</code>', editing: true, hint: ['⇧⇥', 'nest'] },
+];
+// Lists docked at the desktop's right edge, shown as their hovered tabs.
+const tabs = [
+  { title: 'Ideas', color: 'pink', symbol: 'lightbulb', count: 3, top: 56, height: 126 },
+  { title: 'Work', color: 'green', symbol: 'briefcase', count: 5, top: 200, height: 116 },
+];
+const highlight = 'background:linear-gradient(transparent 62%,#ffe675 62%,#ffe675 92%,transparent 92%)';
 ---
 
 <Base title="Tic social card" noindex>
+  {/* Only for the callout; this page exists just to be screenshotted. */}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" />
   <div class="relative h-[630px] w-[1200px] overflow-hidden bg-bg">
-    <div class="absolute left-16 top-16 w-[500px]">
-      <div class="flex items-center gap-3 font-display text-4xl font-bold tracking-tight">
-        <img src="/icon.png" width="64" height="64" alt="" />
+    <div class="absolute left-16 top-[60px] w-[500px]">
+      <div class="flex items-center gap-3 font-display text-[40px] font-extrabold tracking-[-0.03em]">
+        <img src="/icon.png" width="72" height="72" alt="" class="-m-1.5" />
         Tic
       </div>
-      <p class="mt-12 font-display text-[64px] font-extrabold leading-[0.95] tracking-[-0.04em]">To-do lists that live on your desktop</p>
-      <p class="mt-6 text-2xl text-muted">Free, open-source sticky notes for macOS</p>
+      <p class="mt-11 font-display text-[62px] font-extrabold leading-[0.98] tracking-[-0.045em]">
+        Sticky notes that are real <span style={highlight}>to-do lists</span>
+      </p>
+      <p class="mt-[22px] text-2xl leading-[1.35] text-muted">
+        A free, open-source Mac app. Checkboxes, subtasks, and lists that tuck into the edge of your screen.
+      </p>
+      <div class="mt-7 flex gap-2.5 text-[17px]">
+        <span class="rounded-full bg-accent px-3.5 py-1.5 font-bold text-on-accent">Free &amp; open source</span>
+        <span class="rounded-full bg-white px-3.5 py-1.5 font-semibold text-muted ring-1 ring-line ring-inset">macOS 14+</span>
+      </div>
     </div>
-    <Desktop class="absolute left-[590px] top-16 w-[1000px]" />
+
+    <div class="absolute left-[600px] top-[60px] h-[600px] w-[600px] overflow-hidden rounded-tl-3xl text-[15px]" style="background:var(--wallpaper)">
+      <Note title="This week" symbol="calendar-blank" tasks={week} width="21em" class="absolute" style="left:40px;top:44px;font-size:inherit" />
+      <Note title="Groceries" symbol="shopping-cart" color="blue" material="glass" tasks={groceryTasks} width="14em" class="absolute" style="left:300px;top:176px;font-size:inherit" />
+      <Note title="Reading list" symbol="book-open" color="purple" collapsed count={4} width="14em" class="absolute" style="left:40px;top:430px;font-size:inherit" />
+      <Note title="Someday" color="graphite" collapsed count={12} width="12em" class="absolute" style="left:40px;top:484px;font-size:inherit" />
+
+      <p class="absolute left-[392px] top-[52px] text-[25px] leading-[1.02] font-semibold text-fg/80" style="font-family:Caveat,cursive">tuck lists<br />into the edge</p>
+      <svg viewBox="0 0 54 50" class="absolute left-[512px] top-[70px] h-[46px] w-[50px] text-fg/60" aria-hidden="true">
+        <path d="M4 30C20 36 34 30 46 16M36 14l11 1-2 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+
+      {tabs.map((tab) => (
+        <div class="note dock-tab" data-color={tab.color} style={`top:${tab.top}px;height:${tab.height}px;width:2em;font-size:inherit;box-shadow:-0.3em 0.25em 0.9em rgb(0 0 0/.28),0 0 0 .5px rgb(0 0 0/.25)`}>
+          <span class="dock-tab-in" style="opacity:1">
+            <span class="count">{tab.count}</span>
+            <span class="note-icon" style="margin:0"><Icon name={tab.symbol} /></span>
+            <span class="dock-tab-title">{tab.title}</span>
+          </span>
+        </div>
+      ))}
+      <div class="note dock-tab" data-color="blue" style="top:340px;height:80px;font-size:inherit"></div>
+    </div>
   </div>
 </Base>
