@@ -46,6 +46,7 @@ const { title, description, jsonLd } = Astro.props;
         <a href={site.repo} class="hover:text-fg">GitHub</a>
         <a href={site.download} class="hover:text-fg">Releases</a>
         <a href={site.changelog} class="hover:text-fg">Changelog</a>
+        <a href={site.coffee} class="hover:text-fg">Buy me a coffee</a>
       </nav>
       <p class="w-full">Tic vs {competitors.map((c, i) => <>{i > 0 && ' · '}<a href={comparePath(c)} class="hover:text-fg underline underline-offset-4">{c.short}</a></>)}</p>
       <p class="w-full">Guides: {guides.map((g, i) => <>{i > 0 && ' · '}<a href={guidePath(g)} class="hover:text-fg underline underline-offset-4">{g.h1}</a></>)}</p>
