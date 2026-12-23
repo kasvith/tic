@@ -123,7 +123,7 @@ final class MCPService: @unchecked Sendable {
                 await tools.call(params.name, params.arguments)
             }
             do {
-                try await server.start(transport: transport)
+                try await server.start(transport: MCPHandshakeTransport(transport))
             } catch {
                 NSLog("[Tic] MCP session failed to start: \(error)")
             }
