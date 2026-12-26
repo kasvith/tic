@@ -2,6 +2,12 @@
 
 All notable changes to Tic are documented here.
 
+## [0.12.1] - 2026-12-26
+
+### Bug Fixes
+
+- *(mcp)* Let Codex initialize Tic with object-valued experimental capabilities (#26)
+
 ## [0.12.0] - 2026-11-24
 
 ### Features
