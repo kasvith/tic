@@ -40,14 +40,14 @@ export const guides: Guide[] = [
     slug: 'stickies-checkboxes',
     short: 'Checkboxes in Stickies',
     group: 'notes',
-    title: 'How to add checkboxes in Stickies on Mac | Tic',
+    title: 'Add checkboxes in Stickies on Mac, or get ones you can tick | Tic',
     description:
-      'Stickies on Mac has no checkboxes. Here are the two workarounds, ☐ symbols and bulleted lists, what they can’t do, and a free sticky-note app with real checkboxes.',
+      'Stickies on Mac has no checkboxes you can click. Two ways to make a checklist anyway, step by step, and Tic, a free sticky-note app where every line ticks off.',
     h1: 'How to add checkboxes in Stickies on Mac',
     answer:
-      'Stickies has no checkbox feature. You can type ☐ and ☑ symbols from the Character Viewer, or make a bulleted list with Option-Tab, but neither can be ticked with a click, nested or cleared. For real checkboxes in a desktop note, use Tic, a free sticky-note to-do app for Mac.',
+      'Stickies has no checkbox or checklist feature. You can type ☐ and ☑ symbols from the Character Viewer, or make a bulleted list with Option-Tab, but neither can be ticked with a click. For a checklist you can really tick, in a note on your desktop, use Tic, a free sticky-note to-do app for Mac.',
     published: '2026-10-27',
-    modified: '2026-10-27',
+    modified: '2026-12-27',
     sections: [
       {
         heading: 'Add checkbox symbols to a Stickies note',
@@ -69,10 +69,11 @@ export const guides: Guide[] = [
         ],
       },
       {
-        heading: 'Or make a bulleted list',
+        heading: 'Make a simple checklist with bullets',
         body: ['Stickies can format a plain list. It’s tidier than typing dashes, but there’s still nothing to tick.'],
         steps: [
           'Press Option-Tab, type the first item, then press Return to start the next one.',
+          'Press Tab at the start of a line to indent it, or Shift-Tab to move it back.',
           'Press Return twice after the last item to end the list.',
         ],
       },
@@ -80,10 +81,22 @@ export const guides: Guide[] = [
         heading: 'What these workarounds can’t do',
         body: [
           'A ☐ is just a character. Clicking it does nothing, so ticking an item means swapping symbols by hand, and a finished list is still a note full of text you delete yourself.',
-          'Stickies also has no subtasks and no way to hide, sort or clear finished items. You can keep a note above other windows with Window › Float on Top, but it’s off by default and set one note at a time.',
+          'Stickies also has no way to hide, sort or clear finished items. You can keep a note above other windows with Window › Float on Top, but it’s off by default and set one note at a time.',
         ],
+        link: { href: '#install-card', label: 'Get a sticky note with real checkboxes' },
       },
     ],
+    table: {
+      heading: 'Stickies, Notes or Tic for a checklist',
+      head: ['', 'Stickies', 'Apple Notes', 'Tic'],
+      rows: [
+        ['Tick items with a click', 'No', 'Yes', 'Yes'],
+        ['Where the list lives', 'A note on the desktop', 'In Notes, or its own window', 'A note on the desktop'],
+        ['Stays above other windows', 'Yes, with Float on Top', 'Yes, with Keep on Top', 'Yes, with its pin'],
+        ['Syncs with iPhone', 'No', 'Yes, with iCloud', 'No'],
+        ['Price', 'Free, built in', 'Free, built in', 'Free and open source'],
+      ],
+    },
     tic: {
       heading: 'Real checkboxes in a sticky note: Tic',
       body: [
@@ -108,12 +121,16 @@ export const guides: Guide[] = [
         a: 'No. Stickies has no checkbox or checklist feature. You can type ☐ and ☑ symbols or make a bulleted list, but you can’t tick either one with a click.',
       },
       {
+        q: 'Can you make a checklist in Stickies on Mac?',
+        a: 'Only a plain one. Press Option-Tab for a bulleted list, or type ☐ in front of each line and swap it for ☑ when you’re done. For a checklist that ticks with a click, use Tic or the Checklist button in Notes.',
+      },
+      {
         q: 'Can a Stickies note stay on top of other windows?',
         a: 'Yes. Click the note and choose Window › Float on Top. It’s off by default and applies to one note at a time.',
       },
       {
         q: 'Does Apple Notes have checkboxes?',
-        a: 'Yes. In Notes, click the Checklist button or press Shift-Command-L, and each line gets a box you can tick. Notes keeps your checklist inside the Notes app rather than as a small note on the desktop.',
+        a: 'Yes. In Notes, click the Checklist button or press Shift-Command-L, and each line gets a box you can tick. The checklist lives in the Notes app, but you can double-click the note to open it in its own window and choose Window › Keep on Top.',
       },
       {
         q: 'Is there a free Stickies alternative with checkboxes?',
@@ -130,15 +147,36 @@ export const guides: Guide[] = [
     slug: 'to-do-list-on-mac-desktop',
     short: 'To-do list on the desktop',
     group: 'notes',
-    title: 'How to keep a to-do list on your Mac desktop | Tic',
+    title: 'How to add a to-do list widget or note to your Mac desktop | Tic',
     description:
-      'Four ways to keep a to-do list on your Mac desktop: Stickies, a Reminders widget, a Notes checklist, or Tic’s sticky-note lists. What each does well and where it falls short.',
-    h1: 'How to keep a to-do list on your Mac desktop',
+      'Put a to-do list on your Mac desktop with a Reminders widget, step by step, or with a note that stays above your windows. Tic, Stickies and Notes compared.',
+    h1: 'How to put a to-do list on your Mac desktop',
     answer:
-      'To tick things off without opening an app, put a Reminders widget on the desktop or use a sticky-note to-do app like Tic. Stickies sits on the desktop but has no checkboxes, and a Notes checklist lives inside the Notes app.',
+      'Control-click the desktop, choose Edit Widgets, and add a Reminders widget. You can tick items off right in it, but your open windows cover it. To keep a list in view while you work, use a note you can pin above other windows, like Tic, which has a checkbox on every line. Stickies can float too, but it has no checkboxes.',
     published: '2026-10-27',
-    modified: '2026-10-27',
+    modified: '2026-12-27',
     sections: [
+      {
+        heading: 'Add a to-do list widget to your Mac desktop',
+        body: [
+          'On macOS 14 Sonoma or later, a Reminders widget works as a to-do list on the desktop. Tick items off right in the widget, or click it to open the full list in Reminders. Reminders also has due dates and syncs with your iPhone through iCloud.',
+          'The widget sits on the desktop itself, so open windows cover it. Click the wallpaper to move them aside.',
+        ],
+        steps: [
+          'Control-click the desktop and choose Edit Widgets.',
+          'Search for Reminders, then click a widget to add it, or drag it to where you want it.',
+          'Click Done.',
+          'To show a different list, Control-click the widget, choose Edit followed by the widget’s name, and click the highlighted list. The same menu changes the widget’s size.',
+        ],
+      },
+      {
+        heading: 'Keep a to-do list on top of your windows',
+        body: [
+          'A widget can’t sit above your windows, but a note can. Tic makes each list its own small note on your desktop, with a checkbox on every line. Drag it where you want it and click its pin to keep it above your other windows. It stays put across restarts.',
+          'It’s Mac only: there’s no iPhone app and no due dates, though it can sync the lists you choose between your Macs. If you need a phone or dates, use Reminders.',
+        ],
+        link: { href: '#install-card', label: 'Install Tic, free' },
+      },
       {
         heading: 'Stickies: built in, but no checkboxes',
         body: [
@@ -148,28 +186,10 @@ export const guides: Guide[] = [
         link: { href: '/guides/stickies-checkboxes/', label: 'How to add checkboxes in Stickies' },
       },
       {
-        heading: 'A Reminders widget on the desktop',
-        body: [
-          'On macOS 14 Sonoma or later you can put a Reminders widget on the desktop and tick reminders off right in the widget. Click it to open the full list in Reminders. Reminders also has due dates and syncs with your iPhone through iCloud.',
-          'The widget sits on the desktop itself, so your open windows cover it.',
-        ],
-        steps: [
-          'Control-click the desktop and choose Edit Widgets.',
-          'Find Reminders in the widget gallery and drag a widget onto the desktop.',
-        ],
-      },
-      {
-        heading: 'A Notes checklist',
+        heading: 'A Notes checklist in its own window',
         body: [
           'Notes has real checklists. Click the Checklist button or press Shift-Command-L, and each line gets a box you can tick. Notes syncs with your iPhone through iCloud.',
-          'The checklist lives inside the Notes app, with your other notes, rather than as its own small note on the desktop.',
-        ],
-      },
-      {
-        heading: 'Tic: a sticky note that’s a to-do list',
-        body: [
-          'Tic makes each list its own small note on your desktop, with a checkbox on every line. Drag it where you want it and pin it above your other windows if you like. It stays put across restarts.',
-          'It’s Mac only: there’s no iPhone app and no due dates, though it can sync the lists you choose between your Macs. If you need a phone or dates, use Reminders.',
+          'To keep the checklist in view, double-click the note in the notes list to open it in its own window, then choose Window › Keep on Top.',
         ],
       },
     ],
@@ -178,7 +198,8 @@ export const guides: Guide[] = [
       head: ['', 'Stickies', 'Reminders widget', 'Notes checklist', 'Tic'],
       rows: [
         ['Tick items with a click', 'No', 'Yes', 'Yes', 'Yes'],
-        ['Where the list lives', 'A note on the desktop', 'A widget on the desktop', 'Inside the Notes app', 'A note on the desktop'],
+        ['Where the list lives', 'A note on the desktop', 'A widget on the desktop', 'In Notes, or its own window', 'A note on the desktop'],
+        ['Stays above other windows', 'Yes, with Float on Top', 'No', 'Yes, with Keep on Top', 'Yes, with its pin'],
         ['Due dates and reminders', 'No', 'Yes', 'No', 'No'],
         ['Syncs with iPhone', 'No', 'Yes, with iCloud', 'Yes, with iCloud', 'No'],
         ['Price', 'Free, built in', 'Free, built in', 'Free, built in', 'Free and open source'],
@@ -201,12 +222,20 @@ export const guides: Guide[] = [
     },
     faqs: [
       {
-        q: 'Can I put a to-do list widget on my Mac desktop?',
-        a: 'Yes. On macOS 14 Sonoma or later, Control-click the desktop, choose Edit Widgets, and drag a Reminders widget onto the desktop. You can tick reminders off in the widget.',
+        q: 'How do I put a to-do list on my Mac’s home screen?',
+        a: 'On a Mac, the home screen is the desktop. Control-click it, choose Edit Widgets, and add a Reminders widget, or use a sticky-note to-do app like Tic.',
+      },
+      {
+        q: 'Why isn’t my to-do list widget showing on the desktop?',
+        a: 'Open System Settings › Desktop & Dock and find Widgets. Next to Show Widgets, turn on On Desktop, and In Stage Manager if you use it. If your windows are only covering the widget, click the wallpaper to move them aside.',
       },
       {
         q: 'How do I keep a to-do list on top of other windows on a Mac?',
-        a: 'In Stickies, choose Window › Float on Top for the note. In Tic, pin the list. Desktop widgets sit under your windows, so they get covered.',
+        a: 'In Tic, click the pin on the list. In Stickies, choose Window › Float on Top. In Notes, open the note in its own window and choose Window › Keep on Top. Desktop widgets sit under your windows, so they get covered.',
+      },
+      {
+        q: 'Is Tic a widget?',
+        a: 'No. Tic is an app, and each list is its own small window. That’s why you can pin a list above your other windows, which a desktop widget can’t do.',
       },
       {
         q: 'Is there a free to-do list app that lives on the Mac desktop?',
@@ -218,6 +247,90 @@ export const guides: Guide[] = [
       },
     ],
     compare: ['stickies', 'apple-reminders'],
+  },
+  {
+    slug: 'keep-stickies-on-desktop-mac',
+    short: 'Make Stickies stay put',
+    group: 'notes',
+    title: 'How to make Stickies stay on your Mac desktop | Tic',
+    description:
+      'Stickies notes vanish when the app closes, and other windows cover them. How to bring them back at login, keep them on top, and show them on every desktop.',
+    h1: 'How to make Stickies stay on your Mac desktop',
+    answer:
+      'Keep the Stickies app open, because its notes only show while it’s running. Add Stickies to your login items so your notes come back after a restart, and choose Window › Float on Top for any note you want in front of other windows. If the note is a to-do list, Tic, a free sticky-note app for Mac, does the same and adds checkboxes.',
+    published: '2026-12-27',
+    modified: '2026-12-27',
+    sections: [
+      {
+        heading: 'Open Stickies every time you log in',
+        body: [
+          'When Stickies is closed, its notes don’t appear on your desktop. Nothing is lost: Stickies saves as you type, and the notes are back when you open it again. Make it a login item and that happens by itself.',
+        ],
+        steps: [
+          'Open System Settings, click General, then click Login Items & Extensions (Login Items on macOS 14).',
+          'Click the add button below the list of items that open at login.',
+          'Select Stickies in your Applications folder, then click Add.',
+        ],
+      },
+      {
+        heading: 'Keep a note in front of other windows',
+        body: ['Any window can cover a Stickies note until you tell it to float. It’s set one note at a time, and it doesn’t reach apps in full screen.'],
+        steps: ['Click the note you want to keep in view.', 'Choose Window › Float on Top.'],
+        link: { href: '/guides/sticky-note-over-full-screen-app/', label: 'Keep a note on top of a full-screen app' },
+      },
+      {
+        heading: 'Show your notes on every desktop',
+        body: ['If you use more than one desktop space, you can have Stickies show in all of them.'],
+        steps: ['With Stickies open, Control-click its icon in the Dock.', 'Choose Options, then choose All Desktops below Assign To.'],
+      },
+      {
+        heading: 'Stop windows moving when you click the wallpaper',
+        body: [
+          'On macOS 14 Sonoma or later, clicking the wallpaper moves all windows out of the way. If your notes go with them, click the wallpaper again to bring them back, or change the setting.',
+        ],
+        steps: [
+          'Open System Settings and click Desktop & Dock.',
+          'Set Show Desktop to Only in Stage Manager on Click. Earlier versions of macOS call the setting “Click wallpaper to reveal desktop”.',
+        ],
+      },
+    ],
+    tic: {
+      heading: 'To-do notes that stay on your desktop: Tic',
+      body: [
+        'Tic makes each to-do list its own sticky note, with a checkbox on every line. A list stays where you put it and comes back in the same spot after a restart. Like Stickies, Tic has to be running for its notes to show, so turn on Launch at Login in Settings › General.',
+        'Click a list’s pin to keep it above your other windows, then turn on Over full-screen apps in its ⋯ menu to keep it in view on every desktop and in full screen. Tic is free and open source, and needs macOS 14 Sonoma or later on Apple silicon.',
+      ],
+      note: {
+        title: 'This week',
+        color: 'green',
+        tasks: [
+          { t: 'Pay the electricity bill', done: true },
+          { t: 'Book the dentist' },
+          { t: 'Plan Friday’s demo' },
+          { t: 'Slides', l: 1, done: true },
+          { t: 'Practice run', l: 1 },
+        ],
+      },
+    },
+    faqs: [
+      {
+        q: 'Why do my Stickies keep disappearing?',
+        a: 'Check two things first. Stickies has to be open, because its notes don’t show when it’s closed, and another window may be covering the note. Open Stickies again to bring your notes back, and choose Window › Float on Top to keep one in front.',
+      },
+      {
+        q: 'Do Stickies come back after a restart?',
+        a: 'Your notes are saved as you type and show again as soon as Stickies opens. Add Stickies to your login items and that happens each time you log in.',
+      },
+      {
+        q: 'How do I hide a Stickies note without deleting it?',
+        a: 'Double-click its title bar to collapse it to a thin bar. Don’t use the box in the top-left corner: that’s how you delete a note.',
+      },
+      {
+        q: 'Can I keep a to-do list on my Mac desktop?',
+        a: 'Yes. Use a Reminders widget, or a sticky-note to-do app like Tic, where each list is a note on the desktop with a checkbox on every line.',
+      },
+    ],
+    compare: ['stickies'],
   },
   {
     slug: 'sync-stickies-between-macs',
