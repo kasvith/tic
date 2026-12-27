@@ -1,68 +1,35 @@
 ---
-// How-to guides, one per entry in src/data/guides.ts: /guides/stickies-checkboxes/, …
+// How-to guides, one per entry in src/data/guides.ts: /guides/mcp-to-do-list/, … A guide with its own .astro file
+// beside this one (stickies-checkboxes) uses that instead.
 import Site from '../../layouts/Site.astro';
 import Note from '../../components/Note.astro';
 import Icon from '../../components/Icon.astro';
+import Crumbs from '../../components/Crumbs.astro';
 import InstallCard from '../../components/InstallCard.astro';
-import { site, release } from '../../data/site';
+import { release } from '../../data/site';
 import { competitors, comparePath } from '../../data/compare';
 import { guides, guidePath, type Guide } from '../../data/guides';
+import { guideLd } from '../../data/guideLd';
 
 export function getStaticPaths() {
-  return guides.map((g) => ({ params: { guide: g.slug }, props: { g } }));
+  const own = import.meta.glob('./*.astro');
+  return guides.filter((g) => !(`./${g.slug}.astro` in own)).map((g) => ({ params: { guide: g.slug }, props: { g } }));
 }
 
 const { g } = Astro.props as { g: Guide };
-const url = `${site.url}${guidePath(g)}`;
 const related = [
   ...competitors.filter((c) => g.compare.includes(c.slug)).map((c) => ({ href: comparePath(c), label: `Tic vs ${c.name}` })),
   ...guides.filter((o) => o.slug !== g.slug).map((o) => ({ href: guidePath(o), label: o.h1 })),
 ];
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'TechArticle',
-      '@id': `${url}#article`,
-      url,
-      headline: g.h1,
-      description: g.description,
-      inLanguage: 'en',
-      datePublished: g.published,
-      dateModified: g.modified,
-      author: { '@id': `${site.url}/#author` },
-      publisher: { '@id': `${site.url}/#author` },
-      isPartOf: { '@id': `${site.url}/#website` },
-      about: { '@id': `${site.url}/#app` },
-      image: `${site.url}/og.png`,
-    },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': `${url}#breadcrumb`,
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Tic', item: `${site.url}/` },
-        { '@type': 'ListItem', position: 2, name: g.h1, item: url },
-      ],
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${url}#faq`,
-      isPartOf: { '@id': `${url}#article` },
-      mainEntity: g.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-    },
-  ],
-};
 
 const h2 = 'font-display text-[clamp(1.6rem,3.4vw,2.25rem)] leading-[1.08] tracking-[-0.02em] text-balance font-extrabold';
 const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
-<Site title={g.title} description={g.description} jsonLd={jsonLd}>
+<Site title={g.title} description={g.description} jsonLd={guideLd(g)}>
   <article class="mx-auto max-w-3xl px-5 pb-12 pt-6 sm:pb-20 sm:pt-10">
-    <nav aria-label="Breadcrumb" class="text-sm text-muted">
-      <a href="/" class="hover:text-fg">Tic</a> <span aria-hidden="true">›</span> Guides
-    </nav>
+    <Crumbs here={g.short} />
     <h1 class="mt-4 font-display text-[clamp(2.3rem,5.4vw,3.75rem)] font-extrabold leading-[1] tracking-[-0.03em] text-balance">{g.h1}</h1>
     <p class="mt-4 text-sm text-muted">Updated <time datetime={g.modified}>{fmt(g.modified)}</time></p>
 

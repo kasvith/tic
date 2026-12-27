@@ -1,0 +1,13 @@
+---
+// The trail above a guide: Tic › Guides › this guide. Without `here`, it's the Guides page itself.
+interface Props { here?: string }
+const { here } = Astro.props;
+const link = 'underline-offset-4 hover:text-fg hover:underline';
+---
+
+<nav aria-label="Breadcrumb" class="text-[0.95rem] text-muted">
+  <a href="/" class={link}>Tic</a> <span aria-hidden="true" class="mx-1">›</span>{' '}
+  {here
+    ? <><a href="/guides/" class={link}>Guides</a> <span aria-hidden="true" class="mx-1">›</span> <span aria-current="page">{here}</span></>
+    : <span aria-current="page">Guides</span>}
+</nav>

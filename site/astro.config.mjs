@@ -25,5 +25,7 @@ export default defineConfig({
   integrations: [sitemap({ filter: (page) => !page.includes('/og/') }), singleSitemap],
   fonts: [
     { provider: fontProviders.fontsource(), name: 'Bricolage Grotesque', cssVariable: '--font-bricolage', weights: [500, 700, 800], styles: ['normal'], subsets: ['latin'] },
+    // The red-pen notes on the guides' pictures.
+    { provider: fontProviders.fontsource(), name: 'Reenie Beanie', cssVariable: '--font-hand', weights: [400], styles: ['normal'], subsets: ['latin'] },
   ],
 });

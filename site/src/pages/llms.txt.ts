@@ -20,7 +20,7 @@ export const GET: APIRoute = () => {
     ...(release?.notes.length ? [`## What’s new in ${release.version}`, '', ...release.notes.map((n) => `- ${n}`), ''] : []),
     '## Guides',
     '',
-    ...guides.map((g) => `- [${g.h1}](${site.url}${guidePath(g)}): ${g.answer}`),
+    ...guides.map((g) => `- [${g.h1}](${site.url}${guidePath(g)}): ${[g.answer, g.intro].filter(Boolean).join(' ')}`),
     '',
     '## Comparisons',
     '',

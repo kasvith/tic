@@ -1,0 +1,100 @@
+---
+// The cover picture of each guide, by slug: one small Mac scene per guide, in HTML so it stays sharp.
+// Styles are in styles/guide.css. A new guide needs its own scene here.
+import Note, { type NoteColor, type Task } from './Note.astro';
+import Sticky from './Sticky.astro';
+import Icon from './Icon.astro';
+import { guides } from '../data/guides';
+interface Props { slug: string }
+const { slug } = Astro.props;
+const tic = guides.find((g) => g.slug === slug)!.tic.note as { title: string; icon?: string; color: NoteColor; tasks: Task[] };
+const sky: Record<string, string[]> = {
+  day: ['#bcd4e4', '#f6ead2', '#9dbccb', '#6f9da3', '#437a78', '#285755'],
+  dusk: ['#f0c9a4', '#fdf0d8', '#dd9c86', '#b56f78', '#7b4b67', '#472f50'],
+  night: ['#263a5e', '#e9e6d6', '#2f4a70', '#27405f', '#1c304b', '#132238'],
+  field: ['#d8e6d2', '#fbf3cf', '#b4cf9d', '#86b077', '#55875a', '#2f5e43'],
+  sand: ['#cfe3e8', '#fff6de', '#ead9b6', '#d9bd8c', '#bd9763', '#8a6b48'],
+};
+const scene = ({ 'stickies-checkboxes': 'day', 'to-do-list-on-mac-desktop': 'field', 'keep-stickies-on-desktop-mac': 'dusk', 'sticky-notes-screen-edge-mac': 'sand', 'emoji-in-sticky-notes-mac': 'field', 'hide-notes-when-screen-sharing-mac': 'night', 'claude-to-do-list-mac': 'dusk', 'coding-agent-to-do-list': 'night', 'chatgpt-codex-to-do-list': 'sand' } as Record<string, string>)[slug];
+const c = scene ? sky[scene] : [];
+const note = { title: tic.title, icon: tic.icon, color: tic.color, tasks: tic.tasks, quick: false as const };
+---
+
+<div class:list={['cov', `cov-${slug}`]} aria-hidden="true" inert>
+  <div class="cov-in">
+    {scene && (
+      <svg class="hills" viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice">
+        <rect width="800" height="500" fill={c[0]} /><circle cx="630" cy="130" r="40" fill={c[1]} />
+        <path fill={c[2]} d="M0 266C90 220 170 206 262 244S430 292 520 244 690 180 800 226V500H0Z" /><path fill={c[3]} d="M0 336C120 282 220 298 320 332S520 366 620 316 740 282 800 298V500H0Z" />
+        <path fill={c[4]} d="M0 396C110 366 190 358 300 392S500 436 610 390 750 362 800 372V500H0Z" /><path fill={c[5]} d="M0 454C140 412 260 430 380 452S640 464 800 428V500H0Z" />
+      </svg>
+    )}
+
+    {slug === 'stickies-checkboxes' && <>
+      <Sticky class="p" width="15em" lines={['Weekend', '☑ Reply to Sam', '☑ Book the car', '☐ Pack for the trip', '☐ Water the plants']} />
+      <Note class="q" title="Weekend" color="green" tasks={[{ t: 'Reply to Sam', done: true }, { t: 'Book the car', done: true }, { t: 'Pack for the trip' }, { t: 'Water the plants' }]} quick={false} width="16em" />
+    </>}
+
+    {slug === 'to-do-list-on-mac-desktop' && <>
+      <div class="widget p"><b><Icon name="list-bullets-bold" /></b><strong>3</strong><em>Reminders</em>{['Send the invoice', 'Review the pull request', 'Call the plumber'].map((t) => <p><i />{t}</p>)}</div>
+      <Note class="q" {...note} width="15.5em" />
+    </>}
+
+    {slug === 'keep-stickies-on-desktop-mac' && <>
+      <Sticky class="p" width="15em" lines={['This week', 'Pay the electricity bill', 'Book the dentist', 'Plan Friday’s demo']} />
+      <div class="menu q"><u>Window</u><div><i style="width:55%" /><i style="width:40%" /><p><Icon name="check-bold" />Float on Top</p><i style="width:62%" /></div></div>
+    </>}
+
+    {slug === 'sticky-note-over-full-screen-app' && <>
+      <div class="slide"><b>Release 2.4</b><i style="width:78%" /><i style="width:64%" /><i style="width:70%" /></div>
+      <Note class="q" {...note} tasks={tic.tasks.slice(0, 4)} width="16.5em" />
+    </>}
+
+    {slug === 'sticky-notes-screen-edge-mac' && <>
+      <div class="app p"><header><i /><i /><i /></header>{[1, 2, 3, 4].map((n) => <p><i style={`width:${38 + n * 4}%`} /><i style={`width:${92 - n * 7}%`} /></p>)}</div>
+      <Note class="q" {...note} tasks={tic.tasks.slice(0, 3)} width="16em" />
+      <span class="edge" style="--t:#c2edbd">Groceries</span>
+    </>}
+
+    {slug === 'emoji-in-sticky-notes-mac' && <>
+      <Note class="p" {...note} width="16em" />
+      <div class="picker q"><header><Icon name="magnifying-glass" />food</header><div>{['🛒', '🍎', '🥑', '🥖', '🧀', '🍋', '🍓', '🥕', '🎂', '🍕', '☕️', '🍪'].map((e) => <span>{e}</span>)}</div></div>
+    </>}
+
+    {slug === 'hide-notes-when-screen-sharing-mac' && <>
+      <Note class="p" title="Salary talk" color="pink" private covered tasks={[{ t: 'a' }, { t: 'b' }, { t: 'c' }, { t: 'd' }]} quick={false} width="14.5em" />
+      <Note class="q" title="Demo" color="blue" tasks={[{ t: 'Share the demo' }, { t: 'Take questions' }]} quick={false} width="14em" />
+      <div class="call"><span><Icon name="microphone-fill" /></span><span><Icon name="video-camera-fill" /></span><span class="on"><Icon name="screencast-fill" /></span><span class="end"><Icon name="phone-disconnect-fill" /></span></div>
+    </>}
+
+    {slug === 'claude-to-do-list-mac' && <>
+      <div class="chat p"><p class="me">Plan a weekend in Rome. Put it in a list.</p><p>Done. “Rome weekend” is on your desktop, with flights already ticked.</p></div>
+      <Note class="q" {...note} width="16.5em" />
+    </>}
+
+    {slug === 'coding-agent-to-do-list' && <>
+      <div class="term p"><header><i /><i /><i /></header><p><b>›</b> add dark mode</p><p class="d">Read the theme code</p><p class="d">Added colour tokens</p><p class="w">Updating the menus…</p></div>
+      <Note class="q" {...note} width="16.5em" />
+    </>}
+
+    {slug === 'mcp-to-do-list' && <>
+      <svg class="wires" viewBox="0 0 320 200" fill="none" stroke="#3b6ea8" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"><path d="M112 46C150 46 146 92 182 92M112 100H182M112 154C150 154 146 108 182 108" /></svg>
+      <div class="chips">{['Claude', 'Cursor', 'Codex'].map((n) => <span>{n}</span>)}</div>
+      <Note class="q" {...note} width="15em" />
+    </>}
+
+    {slug === 'chatgpt-codex-to-do-list' && <>
+      <div class="term light p"><header><i /><i /><i /><em>config.toml</em></header><p><b>[mcp_servers.tic]</b></p><p>command = "…/Tic"</p><p>args = ["--mcp"]</p></div>
+      <Note class="q" {...note} width="16em" />
+    </>}
+
+    {(slug === 'sync-stickies-between-macs' || slug === 'sync-to-do-list-between-macs') && (() => {
+      const own = slug === 'sync-stickies-between-macs';
+      const list = { title: 'Home and work', color: 'green' as const, quick: false as const, tasks: [{ t: 'Renew passport' }, { t: 'Book dentist', done: true }, { t: 'Pick up parcel' }], width: '14em' };
+      return <>
+        <div class="imac"><div class="scr">{own ? <Sticky width="10em" lines={['This week', 'Send slides', 'Book train', 'Mark essays']} /> : <Note {...list} />}</div><b /></div>
+        <div class="book"><div class="scr">{own ? <span class="none">No notes here</span> : <Note {...list} />}</div><b /></div>
+      </>;
+    })()}
+  </div>
+</div>

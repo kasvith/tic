@@ -9,6 +9,8 @@ export interface GuideSection {
   heading: string;
   body?: string[];
   steps?: string[];
+  /** What to try when the steps don’t work. */
+  tip?: string;
   /** A link shown after the section's text. */
   link?: { href: string; label: string };
 }
@@ -18,11 +20,15 @@ export interface Guide {
   /** Short name for the footer, and which of its groups the guide sits in. */
   short: string;
   group: 'notes' | 'agents' | 'sync';
+  /** One line under the title on /guides/. */
+  blurb: string;
   title: string;
   description: string;
   h1: string;
   /** The short answer at the top — the one paragraph a searcher needs. */
   answer: string;
+  /** What follows the answer, before the first section. */
+  intro?: string;
   published: string;
   modified: string;
   sections: GuideSection[];
@@ -35,73 +41,85 @@ export interface Guide {
   compare: string[];
 }
 
+// Text here can use **bold** and [[Key]] for a key; keys pressed together sit side by side: [[Shift]] [[Tab]].
+export const html = (text: string) =>
+  text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[\[(.+?)\]\]/g, '<kbd>$1</kbd>');
+export const plain = (text: string) => text.replace(/\]\] \[\[/g, '-').replace(/\[\[|\]\]|\*\*/g, '');
+
 export const guides: Guide[] = [
   {
     slug: 'stickies-checkboxes',
     short: 'Checkboxes in Stickies',
     group: 'notes',
+    blurb: 'Stickies doesn’t have any. Here are three ways around that, starting with a box you can copy and paste.',
     title: 'Add checkboxes in Stickies on Mac, or get ones you can tick | Tic',
     description:
       'Stickies on Mac has no checkboxes you can click. Two ways to make a checklist anyway, step by step, and Tic, a free sticky-note app where every line ticks off.',
     h1: 'How to add checkboxes in Stickies on Mac',
     answer:
-      'Stickies has no checkbox or checklist feature. You can type ☐ and ☑ symbols from the Character Viewer, or make a bulleted list with Option-Tab, but neither can be ticked with a click. For a checklist you can really tick, in a note on your desktop, use Tic, a free sticky-note to-do app for Mac.',
+      'Stickies has no checkboxes. What you can do is put a ☐ at the start of each line and swap it for a ☑ when it’s done. It looks like a checklist, but clicking a box does nothing.',
+    intro:
+      'If that’s enough for you, it takes a few seconds. If you want boxes that tick, use Apple Notes, which is already on your Mac, or Tic, the free sticky-note app I make.',
     published: '2026-10-27',
     modified: '2026-12-27',
+    // This guide has its own page, pages/guides/stickies-checkboxes.astro, which places these around its pictures.
     sections: [
       {
-        heading: 'Add checkbox symbols to a Stickies note',
-        steps: [
-          'Click in your Stickies note where the first item should start.',
-          'Press Control-Command-Space to open the Character Viewer.',
-          'Search for “ballot” and click ☐ (Ballot Box) to insert an empty box.',
-          'Type the item, press Return, and repeat for each line.',
-          'To mark an item done, delete its ☐ and insert ☑ (Ballot Box with Check) in its place.',
-        ],
-      },
-      {
-        heading: 'Type ☐ faster with a text replacement',
-        body: ['Opening the Character Viewer for every line gets old. macOS can swap a short code for the symbol as you type.'],
-        steps: [
-          'Open System Settings, choose Keyboard, then click Text Replacements.',
-          'Click the add button and enter cbx under Replace and ☐ under With.',
-          'In Stickies, type cbx followed by a space and it turns into ☐. If it doesn’t, choose Edit › Substitutions › Text Replacement in Stickies to turn it on.',
-        ],
-      },
-      {
-        heading: 'Make a simple checklist with bullets',
-        body: ['Stickies can format a plain list. It’s tidier than typing dashes, but there’s still nothing to tick.'],
-        steps: [
-          'Press Option-Tab, type the first item, then press Return to start the next one.',
-          'Press Tab at the start of a line to indent it, or Shift-Tab to move it back.',
-          'Press Return twice after the last item to end the list.',
-        ],
-      },
-      {
-        heading: 'What these workarounds can’t do',
+        heading: '1. Paste a ☐ into your note',
         body: [
-          'A ☐ is just a character. Clicking it does nothing, so ticking an item means swapping symbols by hand, and a finished list is still a note full of text you delete yourself.',
-          'Stickies also has no way to hide, sort or clear finished items. You can keep a note above other windows with Window › Float on Top, but it’s off by default and set one note at a time.',
+          'The quickest way is to copy a box, ☐ or ☑, and paste it in:',
+          'Paste one at the start of each line. When you finish something, replace its ☐ with a ☑.',
+          'Next time, you can get them from your Mac instead:',
         ],
-        link: { href: '#install-card', label: 'Get a sticky note with real checkboxes' },
+        steps: [
+          'Click in the note where the box should go.',
+          'Press [[Control]] [[Command]] [[Space]]. The Character Viewer opens.',
+          'Search for **ballot**, as in voting. “Checkbox” is what you’d expect, but this is the name the symbol goes by.',
+          'Click ☐ and it appears in your note. ☑ is in the same results.',
+        ],
+      },
+      {
+        heading: '2. Teach your Mac to type ☐',
+        body: [
+          'Pasting is fine for five lines and tiring for twenty. macOS can swap a short code for the box while you type. I use **cbx** here because no real word looks like it, but any code works.',
+        ],
+        steps: [
+          'Copy a box: ☐',
+          'Open System Settings, choose **Keyboard**, then click **Text Replacements**.',
+          'Click **+**. Type **cbx** under Replace and paste the box under With.',
+          'In Stickies, type **cbx** and press [[Space]]. It turns into ☐.',
+        ],
+        tip: '**Nothing happens in Stickies?** Click in a note, then open Edit › Substitutions and make sure Text Replacement is ticked.',
+      },
+      {
+        heading: '3. Use an app with real checkboxes',
+        body: [
+          'The first two ways share a problem. To your Mac, ☐ is just another letter, so ticking something off means deleting one character and adding another. Finished lines also stay where they are, and by Friday it’s hard to see what’s left.',
+          'Two free apps handle this better. Pick by where you want to see the list.',
+        ],
+      },
+      {
+        heading: 'On your iPhone too: Apple Notes',
+        body: [
+          'It’s already on your Mac. Press [[Shift]] [[Command]] [[L]] in a note and each line gets a box you can click. Your lists sync through iCloud. To keep one in view, double-click the note to open it in its own window, then choose Window › Keep on Top.',
+        ],
       },
     ],
     table: {
-      heading: 'Stickies, Notes or Tic for a checklist',
-      head: ['', 'Stickies', 'Apple Notes', 'Tic'],
+      heading: 'Three ways to do it',
+      head: ['Three ways to do it', 'Good for', 'Boxes tick when you click them'],
       rows: [
-        ['Tick items with a click', 'No', 'Yes', 'Yes'],
-        ['Where the list lives', 'A note on the desktop', 'In Notes, or its own window', 'A note on the desktop'],
-        ['Stays above other windows', 'Yes, with Float on Top', 'Yes, with Keep on Top', 'Yes, with its pin'],
-        ['Syncs with iPhone', 'No', 'Yes, with iCloud', 'No'],
-        ['Price', 'Free, built in', 'Free, built in', 'Free and open source'],
+        ['Paste a ☐ into your note', 'One list, right now', 'No'],
+        ['Teach your Mac to type ☐', 'Lists you make often', 'No'],
+        ['Use an app with real checkboxes', 'Lists you tick off every day', 'Yes'],
       ],
     },
     tic: {
-      heading: 'Real checkboxes in a sticky note: Tic',
+      heading: 'On your desktop, like Stickies: Tic',
       body: [
-        'Tic keeps what’s good about Stickies, small notes that stay on your desktop, and makes every line a task. Click a checkbox to tick it. Press Shift-Tab to nest a step under a task, and when the last step is done the task ticks itself. Hide finished tasks, sink them to the bottom, or clear them in one click.',
-        'Pin a list to keep it above your other windows. Everything stays on your Mac in a SQLite file, with no account. Tic is free and open source, and needs macOS 14 Sonoma or later on Apple silicon.',
+        'This is the one I make. It’s a sticky note where every line has a checkbox. Click a few to see.',
+        'You can hide finished tasks or clear them in one click, and pin a list so it stays above your other windows. There’s no iPhone app, so if you need your list on your phone, go with Notes.',
+        'Tic is free and open source, with no account. It needs macOS 14 or later and a Mac with Apple silicon.',
       ],
       note: {
         title: 'Before the weekend',
@@ -117,28 +135,16 @@ export const guides: Guide[] = [
     },
     faqs: [
       {
-        q: 'Does Stickies on Mac have checkboxes?',
-        a: 'No. Stickies has no checkbox or checklist feature. You can type ☐ and ☑ symbols or make a bulleted list, but you can’t tick either one with a click.',
-      },
-      {
-        q: 'Can you make a checklist in Stickies on Mac?',
-        a: 'Only a plain one. Press Option-Tab for a bulleted list, or type ☐ in front of each line and swap it for ☑ when you’re done. For a checklist that ticks with a click, use Tic or the Checklist button in Notes.',
+        q: 'Can I make a bulleted list in Stickies instead?',
+        a: 'Yes. Press [[Option]] [[Tab]] and type your first item, then [[Return]] for the next. [[Tab]] at the start of a line indents it. Press [[Return]] twice to finish the list.',
       },
       {
         q: 'Can a Stickies note stay on top of other windows?',
-        a: 'Yes. Click the note and choose Window › Float on Top. It’s off by default and applies to one note at a time.',
-      },
-      {
-        q: 'Does Apple Notes have checkboxes?',
-        a: 'Yes. In Notes, click the Checklist button or press Shift-Command-L, and each line gets a box you can tick. The checklist lives in the Notes app, but you can double-click the note to open it in its own window and choose Window › Keep on Top.',
-      },
-      {
-        q: 'Is there a free Stickies alternative with checkboxes?',
-        a: 'Tic is one. It’s free and open source, puts a checkbox on every line, nests subtasks, and lets each list float above your other windows. Install it with one Terminal command from tic.kasvith.me.',
+        a: 'Yes. Click the note and choose Window › Float on Top. It applies to that note only, so repeat it for any others.',
       },
       {
         q: 'Can I move my Stickies lists into Tic?',
-        a: 'Not automatically. Make a list in Tic with ⌘N, then type or paste each line from the Stickies note and press Return after each one. Shift-Tab nests a line under the one above.',
+        a: 'Not automatically. Make a list with [[Command]] [[N]], then paste your lines in one at a time.',
       },
     ],
     compare: ['stickies'],
@@ -147,6 +153,7 @@ export const guides: Guide[] = [
     slug: 'to-do-list-on-mac-desktop',
     short: 'To-do list on the desktop',
     group: 'notes',
+    blurb: 'Add the Reminders widget, or pin a note that stays in front of your windows.',
     title: 'How to add a to-do list widget or note to your Mac desktop | Tic',
     description:
       'Put a to-do list on your Mac desktop with a Reminders widget, step by step, or with a note that stays above your windows. Tic, Stickies and Notes compared.',
@@ -252,6 +259,7 @@ export const guides: Guide[] = [
     slug: 'keep-stickies-on-desktop-mac',
     short: 'Make Stickies stay put',
     group: 'notes',
+    blurb: 'Get your notes back after a restart, and keep one in front of everything else.',
     title: 'How to make Stickies stay on your Mac desktop | Tic',
     description:
       'Stickies notes vanish when the app closes, and other windows cover them. How to bring them back at login, keep them on top, and show them on every desktop.',
@@ -336,6 +344,7 @@ export const guides: Guide[] = [
     slug: 'sync-stickies-between-macs',
     short: 'Sync Stickies',
     group: 'sync',
+    blurb: 'They can’t, but there are two good ways to see your notes on the other Mac.',
     title: 'Can Stickies sync between Macs? | Tic',
     description:
       'Stickies on Mac keeps its notes on one Mac, with no iCloud sync. How to get your notes onto another Mac, why the iCloud Drive trick goes wrong, and sticky notes that do sync.',
@@ -421,6 +430,7 @@ export const guides: Guide[] = [
     slug: 'sync-to-do-list-between-macs',
     short: 'Sync a to-do list',
     group: 'sync',
+    blurb: 'Use iCloud, or a shared folder like Dropbox if one of them is a work Mac.',
     title: 'How to sync a to-do list between two Macs | Tic',
     description:
       'Keep the same to-do list on a work Mac and a home Mac: Reminders and Notes through iCloud, what to do when your work Mac isn’t on your iCloud, and a desktop list app that syncs through any shared folder.',
@@ -506,6 +516,7 @@ export const guides: Guide[] = [
     slug: 'claude-to-do-list-mac',
     short: 'Claude',
     group: 'agents',
+    blurb: 'Ask Claude to plan something and watch the tasks appear on your desktop.',
     title: 'How to let Claude manage your to-do list on a Mac | Tic',
     description:
       'Connect Claude Desktop or Claude Code to a to-do list on your Mac desktop with MCP, so Claude can draft lists, add tasks and tick them off while you watch. Setup takes a minute.',
@@ -589,6 +600,7 @@ export const guides: Guide[] = [
     slug: 'coding-agent-to-do-list',
     short: 'Coding agents',
     group: 'agents',
+    blurb: 'See which step your agent is on without scrolling back through the chat.',
     title: 'Give your coding agent a to-do list on your desktop | Tic',
     description:
       'Let Cursor, VS Code, Codex, Gemini CLI, Zed or Claude Code write its plan as a checklist on your Mac desktop and tick each step off as it works, over MCP. Setup for each client.',
@@ -683,6 +695,7 @@ export const guides: Guide[] = [
     slug: 'mcp-to-do-list',
     short: 'What is an MCP list?',
     group: 'agents',
+    blurb: 'What MCP means in plain words, and what an assistant can do with your list.',
     title: 'What is an MCP to-do list? | Tic',
     description:
       'MCP lets AI assistants use your apps. An MCP to-do list is one that Claude, Cursor or another agent can read and update. What it can do, what stays private, and how to set one up on a Mac.',
@@ -773,6 +786,7 @@ export const guides: Guide[] = [
     slug: 'chatgpt-codex-to-do-list',
     short: 'ChatGPT and Codex',
     group: 'agents',
+    blurb: 'One setup covers the ChatGPT desktop app, the Codex CLI and its editor extension.',
     title: 'How to connect ChatGPT and Codex to your to-do list on a Mac | Tic',
     description:
       'Let OpenAI’s Codex and the ChatGPT desktop app create lists, add tasks and tick them off in sticky notes on your Mac desktop, over MCP. One setup covers the Codex CLI, the Codex IDE extension and the ChatGPT desktop app.',
@@ -865,6 +879,7 @@ export const guides: Guide[] = [
     slug: 'sticky-note-over-full-screen-app',
     short: 'Over full-screen apps',
     group: 'notes',
+    blurb: 'Stickies vanish when an app goes full screen. Here’s what to do instead.',
     title: 'How to keep a sticky note on top of a full-screen app on Mac | Tic',
     description:
       'Stickies’ Float on Top can’t reach an app in full screen, which runs in its own space. Two workarounds, and a free sticky note that stays over full-screen apps.',
@@ -974,6 +989,7 @@ export const guides: Guide[] = [
     slug: 'sticky-notes-screen-edge-mac',
     short: 'At the screen edge',
     group: 'notes',
+    blurb: 'Tuck notes against the side of the screen and open them when you need them.',
     title: 'How to keep sticky notes at the side of your Mac screen | Tic',
     description:
       'Stickies can’t tuck a note into the edge of your Mac screen. How to collapse and float a note instead, what Stage Manager does, and lists that dock to the side.',
@@ -1069,6 +1085,7 @@ export const guides: Guide[] = [
     slug: 'emoji-in-sticky-notes-mac',
     short: 'Emoji in notes',
     group: 'notes',
+    blurb: 'Open the emoji picker from the keyboard, and use one to tell your notes apart.',
     title: 'How to add emoji to sticky notes on Mac | Tic',
     description:
       'Add emoji to a Stickies note with Control-Command-Space or Globe-E, use one as the note’s label, and give each to-do list in Tic its own emoji or symbol icon.',
@@ -1168,6 +1185,7 @@ export const guides: Guide[] = [
     slug: 'hide-notes-when-screen-sharing-mac',
     short: 'Hide when sharing',
     group: 'notes',
+    blurb: 'Keep your notes out of sight on Zoom, Teams and Google Meet.',
     title: 'How to hide sticky notes when screen sharing on a Mac | Tic',
     description:
       'Keep sticky notes out of a Zoom, Teams or Google Meet screen share on Mac: share one window, hide Stickies with Command-H, or cover private lists in Tic.',

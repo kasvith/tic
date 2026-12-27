@@ -53,6 +53,7 @@ const ogImage = new URL('/og.png', Astro.site);
     <meta name="twitter:image:alt" content="Tic sticky-note to-do lists floating on a Mac desktop" />
 
     <Font cssVariable="--font-bricolage" preload />
+    <Font cssVariable="--font-hand" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
     {/* Marks JS as available so scroll-in animations can hide their pre-play state without a no-JS flash. */}
     <script is:inline>document.documentElement.classList.add('js')</script>

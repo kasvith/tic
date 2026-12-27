@@ -1,0 +1,22 @@
+---
+// A replica of an Apple Stickies note, for guides about Stickies: square corners, a strip for a title bar, plain text.
+interface Props {
+  lines?: string[];
+  width?: string;
+  class?: string;
+  /** Draw each leading ☐ / ☑ as something to try clicking (it does nothing, as in Stickies). */
+  tryable?: boolean;
+}
+const { lines = [], width = '15em', class: cls, tryable = false } = Astro.props;
+---
+
+<div class:list={['sticky', cls]} style={`width:${width}`}>
+  <div class="sticky-bar" aria-hidden="true"><i /><i /></div>
+  <div class="sticky-body">
+    {lines.map((line) => {
+      const box = tryable && /^[☐☑]/.test(line);
+      return <p>{box ? <><button type="button" data-fake aria-label={`Try to tick: ${line.slice(2)}`}>{line[0]}</button>{line.slice(1)}</> : line}</p>;
+    })}
+    <slot />
+  </div>
+</div>
