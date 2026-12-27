@@ -2,6 +2,12 @@
 
 All notable changes to Tic are documented here.
 
+## [0.12.2] - 2026-12-27
+
+### Bug Fixes
+
+- *(mcp)* Bring the agent setup up to date
+
 ## [0.12.1] - 2026-12-26
 
 ### Bug Fixes
