@@ -1,0 +1,28 @@
+---
+// A pinned list over an app in full screen, with the Over full-screen apps switch to try (Site.astro handles data-set).
+import Note, { type Task } from './Note.astro';
+
+const talkTasks: Task[] = [
+  { t: 'Open with the <strong>demo</strong>', done: true },
+  { t: 'Pricing slide' },
+  { t: 'Leave 10 min for questions' },
+];
+---
+
+<div class="flex w-full flex-col items-center gap-5">
+  <div id="fs-demo" data-over="on" class="demo-scene w-full">
+    <div class="fs-app demo-scale" aria-label="An app in full screen, with a pinned Tic list over it" role="img">
+      <div class="fs-thumbs"><i /><i /><i /><i /></div>
+      <div class="fs-slide"><b>Q4 roadmap</b><i style="width:70%" /><i style="width:84%" /><i style="width:58%" /></div>
+      <div class="fs-pinned"><Note title="Talk" icon="🎤" color="green" tasks={talkTasks} pinned revealed quick={false} width="16.5em" /></div>
+      <div class="fs-gone">Waiting on its desktop</div>
+    </div>
+  </div>
+  <div class="flex items-center gap-3 rounded-2xl bg-surface px-4 py-2.5 text-sm ring-1 ring-line">
+    <span class="font-medium">Over full-screen apps</span>
+    <div role="group" aria-label="Over full-screen apps" class="flex rounded-full bg-fg/5 p-1 font-medium">
+      <button type="button" data-set="over=off" data-target="fs-demo" aria-pressed="false" class="rounded-full px-3 py-1 aria-pressed:bg-accent aria-pressed:text-on-accent">Off</button>
+      <button type="button" data-set="over=on" data-target="fs-demo" aria-pressed="true" class="rounded-full px-3 py-1 aria-pressed:bg-accent aria-pressed:text-on-accent">On</button>
+    </div>
+  </div>
+</div>

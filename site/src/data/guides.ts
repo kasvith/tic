@@ -41,12 +41,13 @@ export interface Guide {
   compare: string[];
 }
 
-// Text here can use **bold** and [[Key]] for a key; keys pressed together sit side by side: [[Shift]] [[Tab]].
+// Text here can use **bold**, `code` and [[Key]] for a key; keys pressed together sit side by side: [[Shift]] [[Tab]].
 export const html = (text: string) =>
-  text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[\[(.+?)\]\]/g, '<kbd>$1</kbd>');
+  text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, (_, c) => `<code${c.length < 40 ? ' class="nw"' : ''}>${c}</code>`)
+    .replace(/\[\[(.+?)\]\]/g, '<kbd>$1</kbd>');
 /** A heading that never breaks inside to-do or full-screen. */
 export const tidy = (text: string) => text.replace(/to-do|full-screen/g, '<span class="nw">$&</span>');
-export const plain = (text: string) => text.replace(/\]\] \[\[/g, '-').replace(/\[\[|\]\]|\*\*/g, '');
+export const plain = (text: string) => text.replace(/\]\] \[\[/g, '-').replace(/\[\[|\]\]|\*\*|`/g, '');
 
 const FREE = 'Tic is free and open source, with no account. It needs macOS 14 or later and a Mac with Apple silicon.';
 
@@ -150,6 +151,18 @@ export const guides: Guide[] = [
         q: 'Can I move my Stickies lists into Tic?',
         a: 'Not automatically. Make a list with [[Command]] [[N]], then paste your lines in one at a time.',
       },
+      {
+        q: 'Can I cross out a line when it’s done?',
+        a: 'On macOS 27, yes. Select the line and choose Font › Strikethrough. The text gets a line through it and stays in the note.',
+      },
+      {
+        q: 'Can I type a ticked box too?',
+        a: 'Yes. Add a second text replacement, such as **cbd** with ☑ under With. Then one code gives you an empty box and the other a ticked one.',
+      },
+      {
+        q: 'Is there a keyboard shortcut for a checkbox?',
+        a: 'Not in Stickies. In Apple Notes it’s [[Shift]] [[Command]] [[L]], and every line you type after that gets a box you can click.',
+      },
     ],
     compare: ['stickies'],
   },
@@ -203,7 +216,7 @@ export const guides: Guide[] = [
         heading: '3. Use Stickies for a plain list',
         body: [
           'Stickies is already on your Mac too. Type your list in a note, then choose Window › **Float on Top** and that note stays in front.',
-          'It’s only text, though. There’s nothing to click when you finish something, so you delete the line or mark it yourself.',
+          'It’s only text, though. There’s nothing to click when you finish something. Delete the line, or on macOS 27 select it and choose Font › Strikethrough to cross it out.',
         ],
         link: { href: '/guides/stickies-checkboxes/', label: 'How to add checkboxes in Stickies' },
       },
@@ -248,6 +261,18 @@ export const guides: Guide[] = [
         q: 'Can I see the same list on another Mac?',
         a: 'Yes. Reminders and Notes sync through iCloud. Tic can sync the lists you choose through a folder you already share, such as iCloud Drive or Dropbox.',
       },
+      {
+        q: 'Why does my widget look grey?',
+        a: 'macOS can fade widgets while you work in an app. To keep them in full colour, open System Settings › Desktop & Dock, find Widgets and set Dim widgets on desktop to Never.',
+      },
+      {
+        q: 'Can I use the to-do widget from my iPhone?',
+        a: 'Yes, if both use the same Apple Account and your iPhone is nearby or on the same Wi-Fi. Turn on iPhone widgets in System Settings › Desktop & Dock, and they join the others under Edit Widgets.',
+      },
+      {
+        q: 'Which of these are free?',
+        a: 'All of them. Reminders, Notes and Stickies come with your Mac, and Tic is free and open source.',
+      },
     ],
     compare: ['stickies', 'apple-reminders'],
   },
@@ -285,7 +310,7 @@ export const guides: Guide[] = [
         ],
         steps: [
           'Click the note.',
-          'Choose Window › **Float on Top**.',
+          'Choose Window › **Float on Top**, or press [[Option]] [[Command]] [[F]].',
         ],
         tip: '**Working in full screen?** Float on Top doesn’t reach there, but there are ways around it.',
         link: { href: '/guides/sticky-note-over-full-screen-app/', label: 'Keep a note on top of a full-screen app' },
@@ -307,7 +332,7 @@ export const guides: Guide[] = [
         ],
         steps: [
           'Open System Settings and click **Desktop & Dock**.',
-          'Set Show Desktop to **Only in Stage Manager** on Click. Some versions of macOS call this setting “Click wallpaper to reveal desktop”.',
+          'Set **Click wallpaper to show desktop** to **Only in Stage Manager**. Older versions of macOS call it “Click wallpaper to reveal desktop”.',
         ],
       },
     ],
@@ -342,6 +367,18 @@ export const guides: Guide[] = [
       {
         q: 'Can I keep a to-do list on my Mac desktop?',
         a: 'Yes. Add a Reminders widget, or use an app like Tic, where each list is a note on the desktop with a checkbox on every line.',
+      },
+      {
+        q: 'Can I see through a note that’s in the way?',
+        a: 'Yes. Click it and choose Window › Translucent, or press [[Option]] [[Command]] [[T]].',
+      },
+      {
+        q: 'How do I shrink all my notes at once?',
+        a: 'Choose Window › Collapse All, or press [[Option]] [[Command]] [[M]]. Each note becomes a thin bar that shows its first line.',
+      },
+      {
+        q: 'Can new notes start with the look I like?',
+        a: 'Yes. Set up one note with the colour and text style you want, click it, then choose Window › Use as Default.',
       },
     ],
     compare: ['stickies'],
@@ -430,6 +467,18 @@ export const guides: Guide[] = [
         q: 'Does Tic need iCloud?',
         a: 'No. iCloud Drive is the default, but a Dropbox, Google Drive, OneDrive or Syncthing folder works too. That helps when one of your Macs isn’t on your own iCloud.',
       },
+      {
+        q: 'How do I copy one note to another Mac?',
+        a: 'Choose File › Export Text and send the file across, with AirDrop for example. On the other Mac, open Stickies and choose File › Import Text.',
+      },
+      {
+        q: 'What comes along when a Tic list syncs?',
+        a: 'Its tasks, subtasks, ticks and pictures, plus its name, colour and icon. Each Mac decides for itself where the note sits and whether it’s open or pinned.',
+      },
+      {
+        q: 'Does Tic sync all my lists?',
+        a: 'No. A list stays on its own Mac until you turn on Sync for it. If you turn it off again later, both Macs keep their copy.',
+      },
     ],
     compare: ['stickies'],
   },
@@ -516,6 +565,18 @@ export const guides: Guide[] = [
         q: 'Can I sync only some of my lists?',
         a: 'In Tic, yes. Each list has its own Sync switch, and new lists stay on their Mac until you turn it on.',
       },
+      {
+        q: 'How fast do changes show up in Tic?',
+        a: 'Tic saves a change to the folder within a few seconds and checks for new ones every 30 seconds. The rest is up to iCloud Drive or Dropbox, which is usually quick.',
+      },
+      {
+        q: 'What happens if I delete a synced list?',
+        a: 'In Tic, it’s deleted on every Mac it syncs with. To remove it from one Mac only, turn off Sync for that list first.',
+      },
+      {
+        q: 'What if I change the list on both Macs?',
+        a: 'Tic merges the two. If you edited the same task on both, the newer edit wins. A deleted task stays deleted.',
+      },
     ],
     compare: ['apple-reminders', 'todoist'],
   },
@@ -547,7 +608,7 @@ export const guides: Guide[] = [
         heading: 'Connect Claude Desktop',
         steps: [
           'In Tic’s AI Agents tab, choose **Claude Desktop** next to Client and click **Copy**.',
-          'In Claude, open Settings, click **Developer**, then **Edit Config**. This opens claude_desktop_config.json.',
+          'In Claude, open Settings, click **Developer**, then **Edit Config**. This opens `claude_desktop_config.json`.',
           'Paste into the file and save it.',
           'Quit Claude completely and open it again.',
         ],
@@ -556,12 +617,13 @@ export const guides: Guide[] = [
       {
         heading: 'Or connect Claude Code',
         body: [
-          'This one is a single command, and Claude Code remembers it.',
+          'This one is a single command. By default, Claude Code keeps it for the folder you run it in. The `--scope user` part makes it work in all your projects.',
         ],
         steps: [
-          'In Tic’s AI Agents tab, choose **Claude Code** next to Client and click **Copy**.',
+          'Click **Copy** on the command here. If Tic isn’t in your Applications folder, copy the one in Tic’s settings and add `--scope user` after “add”.',
           'Paste it into Terminal and press [[Return]].',
         ],
+        tip: '**Already added it for one project?** In that folder, run `claude mcp remove tic` first.',
       },
       {
         heading: 'Now ask for something',
@@ -606,6 +668,18 @@ export const guides: Guide[] = [
         q: 'How do I stop Claude from using Tic?',
         a: 'Turn off Allow AI agents to use Tic in Settings › AI Agents. Claude can’t use it again until you turn it back on.',
       },
+      {
+        q: 'Do I have to keep Tic open?',
+        a: 'It has to be running, but Claude can start it for you. If Tic is closed when Claude connects, it opens in the background.',
+      },
+      {
+        q: 'Can Claude see all my lists?',
+        a: 'Yes, while agents are turned on. That includes lists you’ve marked Private, because Private only affects what shows on your screen.',
+      },
+      {
+        q: 'Can Claude choose a colour or icon for a list?',
+        a: 'Yes. Ask for “a green list with a plane icon” and that’s what appears. It can change them on your existing lists too.',
+      },
     ],
     compare: ['todoist', 'things-3'],
   },
@@ -616,12 +690,12 @@ export const guides: Guide[] = [
     blurb: 'See which step your agent is on without scrolling back through the chat.',
     title: 'Give your coding agent a to-do list on your desktop | Tic',
     description:
-      'Let Cursor, VS Code, Codex, Gemini CLI, Zed or Claude Code write its plan as a checklist on your Mac desktop and tick each step off as it works, over MCP. Setup for each client.',
+      'Let Claude Code, Codex, VS Code, Grok Build (formerly Cursor), Gemini CLI or Zed write its plan as a checklist on your Mac desktop and tick off each step. Setup for each.',
     h1: 'Give your coding agent a to-do list on your desktop',
     answer:
       'Connect your agent to Tic and ask it to keep its plan there. The plan sits on your desktop as a sticky note, and your agent ticks off each step as it finishes.',
     intro:
-      'It works with Cursor, VS Code, Claude Code, Codex, Gemini CLI, Windsurf and Zed, over MCP. Tic is free, and I make it.',
+      'It works with Claude Code, Codex, VS Code, Gemini CLI, Zed, Grok Build (the new name for Cursor) and Devin Desktop (the new name for Windsurf). Tic is free, and I make it.',
     published: '2026-11-06',
     modified: '2026-12-27',
     sections: [
@@ -629,10 +703,13 @@ export const guides: Guide[] = [
         heading: 'Connect your agent',
         body: [
           'In Tic, open Settings, click **AI Agents** and turn on **Allow AI agents to use Tic**. Then choose your agent next to Client.',
-          '**Cursor and VS Code:** click the Add button. VS Code asks if you trust the server the first time it starts.',
-          '**Claude Code:** copy the command and run it once in Terminal.',
-          '**Codex, Gemini CLI, Windsurf and Zed:** copy the block and paste it into the agent’s config file.',
+          '**VS Code:** click **Add to VS Code**. It asks if you trust the server the first time it starts.',
+          '**Claude Code:** copy the command, add `--scope user` after “add” so it works in every project, and run it in Terminal.',
+          '**Codex, Gemini CLI and Zed:** click **Copy**, then **Open Config File**, and paste.',
+          '**Grok Build:** choose Cursor, its old name, then copy and paste the same way. It still reads Cursor’s file.',
+          '**Devin Desktop:** choose Windsurf, its old name, and click **Copy**. Paste into `~/.config/devin/mcp_config.json`, because the file Tic opens is the old one.',
         ],
+        tip: '**Does the file already have other servers in it?** Add only the tic entry beside them.',
       },
       {
         heading: 'Tell it to work from a list',
@@ -686,7 +763,7 @@ export const guides: Guide[] = [
     faqs: [
       {
         q: 'Which coding agents work with Tic?',
-        a: 'Cursor, VS Code, Claude Code, Codex, Gemini CLI, Windsurf and Zed. Tic’s settings show the setup for each, plus a standard block that most other MCP clients accept.',
+        a: 'Claude Code, Codex, VS Code, Gemini CLI, Zed, Grok Build and Devin Desktop. Tic’s settings also have a standard block that most other MCP clients accept.',
       },
       {
         q: 'Do I need an account or an API key?',
@@ -695,6 +772,18 @@ export const guides: Guide[] = [
       {
         q: 'Can the agent delete my tasks?',
         a: 'Yes, if you ask it to, and that can’t be undone. You can turn agents off at any time in Settings › AI Agents.',
+      },
+      {
+        q: 'What happened to Cursor and Windsurf?',
+        a: 'They have new names. Cursor became Grok Build in November 2026, and Windsurf became Devin Desktop in June 2026. Tic’s settings still list them under the old ones.',
+      },
+      {
+        q: 'Can two agents share a list?',
+        a: 'Yes. Each agent has its own connection to Tic and they all see the same lists, so one can write the plan and another can work through it.',
+      },
+      {
+        q: 'Can I give an agent its own colour?',
+        a: 'Yes. Add it to the same instructions, such as “use a purple list with a robot icon”. Then you can tell at a glance whose plan it is.',
       },
     ],
     compare: ['todoist'],
@@ -706,12 +795,12 @@ export const guides: Guide[] = [
     blurb: 'What MCP means in plain words, and what an assistant can do with your list.',
     title: 'What is an MCP to-do list? | Tic',
     description:
-      'MCP lets AI assistants use your apps. An MCP to-do list is one that Claude, Cursor or another agent can read and update. What it can do, what stays private, and how to set one up on a Mac.',
+      'MCP lets AI assistants use your apps. An MCP to-do list is one that Claude, Codex or another agent can read and update. What it can do, what stays private, and how to set one up on a Mac.',
     h1: 'What is an MCP to-do list?',
     answer:
       'It’s a to-do list your AI assistant can use. You say “add oat milk to my groceries list” and it’s there, without copying anything out of the chat.',
     intro:
-      'MCP is short for Model Context Protocol, an open standard that lets assistants like Claude and Cursor use other apps. Tic, the free to-do app I make, is an MCP to-do list for the Mac desktop.',
+      'MCP is short for Model Context Protocol, an open standard that lets assistants like Claude and Codex use other apps. Tic, the free to-do app I make, is an MCP to-do list for the Mac desktop.',
     published: '2026-11-06',
     modified: '2026-12-27',
     sections: [
@@ -741,7 +830,7 @@ export const guides: Guide[] = [
         steps: [
           'Install Tic, press [[Command]] [[Comma]] to open Settings and click **AI Agents**.',
           'Turn on **Allow AI agents to use Tic**.',
-          'Choose your assistant next to Client and follow the setup it shows. Cursor and VS Code take one click. The others take one paste.',
+          'Choose your assistant next to Client and follow the setup it shows. VS Code takes one click. The others take one paste.',
           'Restart the assistant if it asks, then ask it to make you a list.',
         ],
       },
@@ -760,7 +849,7 @@ export const guides: Guide[] = [
       heading: 'An MCP to-do list for your desktop: Tic',
       body: [
         'Each list is a sticky note with a checkbox on every line. You can tick, edit and reorder it yourself, and your assistant works on the same list.',
-        'It works with Claude Desktop, Claude Code, Cursor, VS Code, Codex, Gemini CLI, Windsurf and Zed.',
+        'It works with Claude Desktop, Claude Code, Codex, VS Code, Gemini CLI, Zed, Grok Build (formerly Cursor) and Devin Desktop (formerly Windsurf).',
         FREE,
       ],
       note: {
@@ -778,7 +867,7 @@ export const guides: Guide[] = [
     faqs: [
       {
         q: 'Which AI apps can use an MCP to-do list?',
-        a: 'Any that can start an MCP server on your Mac, such as Claude Desktop, Claude Code, Cursor, VS Code and Codex. ChatGPT on the web only connects to servers on the internet, so it can’t use Tic.',
+        a: 'Any that can start an MCP server on your Mac, such as Claude Desktop, Claude Code, the ChatGPT desktop app, Codex and VS Code. ChatGPT on the web only connects to servers on the internet, so it can’t use Tic.',
       },
       {
         q: 'Is it safe to let an AI edit my list?',
@@ -787,6 +876,18 @@ export const guides: Guide[] = [
       {
         q: 'Do I need an account or an API key?',
         a: 'Not for Tic. It runs on your Mac with nothing to sign up for. Your AI assistant may need its own account.',
+      },
+      {
+        q: 'Can two assistants use the same list?',
+        a: 'Yes. They all work on the lists in your app, so Claude can write a plan and Codex can tick it off.',
+      },
+      {
+        q: 'Does it work without the internet?',
+        a: 'The list does, because Tic keeps it on your Mac. Most assistants need a connection to answer you.',
+      },
+      {
+        q: 'Do I have to use the assistant?',
+        a: 'No. It’s a normal to-do list, and you can add, edit and tick things by hand whenever you like.',
       },
     ],
     compare: ['todoist', 'things-3', 'apple-reminders'],
@@ -817,12 +918,13 @@ export const guides: Guide[] = [
       },
       {
         heading: 'Add Tic to Codex',
+        body: ['The block here is ready to copy. If Tic isn’t in your Applications folder, use the one in its settings, which has the right path.'],
         steps: [
-          'In Tic’s AI Agents tab, choose **Codex CLI** next to Client and click **Copy**.',
-          'Open ~/.codex/config.toml in a text editor. Create the file if it isn’t there.',
-          'Paste the block and save.',
+          'Click **Copy** on the block, or in Tic’s AI Agents tab choose **Codex CLI** next to Client and click **Copy**.',
+          'Open `~/.codex/config.toml` in a text editor. Create the file if it isn’t there.',
+          'Paste the block and save. If the ChatGPT app is open, quit it and open it again.',
         ],
-        tip: '**Rather use Terminal?** Run this once: codex mcp add tic -- "/Applications/Tic.app/Contents/MacOS/Tic" --mcp',
+        tip: '**Rather use Terminal?** Run this once: `codex mcp add tic -- "/Applications/Tic.app/Contents/MacOS/Tic" --mcp`',
       },
       {
         heading: 'Where it works, and where it doesn’t',
@@ -877,11 +979,23 @@ export const guides: Guide[] = [
       },
       {
         q: 'Where is Codex’s config file?',
-        a: 'At ~/.codex/config.toml in your home folder. Tic’s Settings › AI Agents gives you the block to paste into it.',
+        a: 'At `~/.codex/config.toml` in your home folder. Tic’s Settings › AI Agents gives you the block to paste into it.',
       },
       {
         q: 'Do I need an OpenAI API key for Tic?',
         a: 'Not for Tic. There’s nothing to sign up for. Codex and ChatGPT need their own sign-in, as usual.',
+      },
+      {
+        q: 'Can I set it up without editing a file?',
+        a: 'Yes. In the ChatGPT desktop app, open Settings, select MCP servers, then Add server. Name it tic, choose STDIO, enter the command from Tic’s settings and save. Then select Restart.',
+      },
+      {
+        q: 'How do I check that it’s connected?',
+        a: 'Type `/mcp` in the ChatGPT desktop app, or run `codex mcp list` in Terminal. You should see tic in the list.',
+      },
+      {
+        q: 'Can I turn it on for one project only?',
+        a: 'Yes. Put the block in a `.codex/config.toml` file inside the project. Codex reads it once you’ve marked the project as trusted.',
       },
     ],
     compare: ['todoist'],
@@ -917,7 +1031,7 @@ export const guides: Guide[] = [
         steps: [
           'If the app is in full screen, point at its green button and choose **Exit Full Screen**.',
           'On macOS 15 or later, point at the green button and click **Fill**, or press [[Fn]] [[Control]] [[F]]. On macOS 14, hold [[Option]] and click the green button.',
-          'Click your note and choose Window › **Float on Top**.',
+          'Click your note and choose Window › **Float on Top**, or press [[Option]] [[Command]] [[F]].',
         ],
         tip: '**Is the note covering something?** Choose Window › Translucent to see through it.',
       },
@@ -935,7 +1049,7 @@ export const guides: Guide[] = [
       {
         heading: 'Keep a Tic list over full screen',
         body: [
-          'In Tic, a pinned list can stay on top of any app in full screen.',
+          'In Tic, a pinned list can stay on top of any app in full screen. Flip the switch under the picture to see the difference.',
         ],
         steps: [
           'Point at the top of the list and click the pin.',
@@ -989,6 +1103,18 @@ export const guides: Guide[] = [
         q: 'Does a Tic list show on my other desktops too?',
         a: 'Yes, once Over full-screen apps is on. Unpin the list and it goes back to its own desktop.',
       },
+      {
+        q: 'What’s the shortcut for full screen?',
+        a: 'Press [[Control]] [[Command]] [[F]], or [[Fn]] [[F]]. The same keys take you back out.',
+      },
+      {
+        q: 'I have two displays. Can I keep notes on one?',
+        a: 'Yes. Put the app in full screen on one display and leave your notes on the other. This needs Displays have separate Spaces, which you’ll find in System Settings › Desktop & Dock.',
+      },
+      {
+        q: 'Do I have to pin the list every time?',
+        a: 'No. Tic remembers both the pin and the switch, so the list is still there after a restart.',
+      },
     ],
     compare: ['stickies'],
   },
@@ -1011,12 +1137,12 @@ export const guides: Guide[] = [
       {
         heading: 'Shrink a note and park it at the side',
         steps: [
-          'Double-click the note’s title bar. It collapses to a bar that shows the first line.',
+          'Double-click the note’s title bar, or press [[Command]] [[M]]. It collapses to a bar that shows the first line.',
           'Drag the bar to the side of the screen.',
           'Choose Window › **Float on Top** so other windows don’t cover it.',
           'Double-click the bar to open the note, and again to close it.',
         ],
-        tip: '**Got several notes?** Look in Window › Arrange By for ways to group them.',
+        tip: '**Got several notes?** Press [[Option]] [[Command]] [[M]] to collapse them all. Window › Arrange By then groups them by colour, content or date.',
       },
       {
         heading: 'What you give up',
@@ -1032,6 +1158,7 @@ export const guides: Guide[] = [
           'It keeps apps at the side, not notes. Your recent apps line up on the left, and the window you’re working in sits in the middle.',
           'To try it, open System Settings, click **Desktop & Dock** and turn on **Stage Manager**.',
         ],
+        tip: '**Don’t see your other apps?** Move the pointer to the left edge of the screen. To keep them in view, turn on “Show recent apps in Stage Manager” in the same settings.',
       },
     ],
     table: {
@@ -1077,6 +1204,18 @@ export const guides: Guide[] = [
       {
         q: 'Can a docked list show over full-screen apps?',
         a: 'Yes. In Tic’s Settings › General, turn on Show tabs over full-screen apps. It’s off until you do.',
+      },
+      {
+        q: 'How do I take a Tic list off the edge?',
+        a: 'Drag it away, or Control-click its tab and choose Undock. When the list is open, the lit dock button at its top does the same.',
+      },
+      {
+        q: 'Can I dock more than one list?',
+        a: 'Yes. Each list gets its own tab, and tabs on the same edge move apart so they never cover each other.',
+      },
+      {
+        q: 'Can I change what a docked tab shows?',
+        a: 'Yes. In Tic’s Settings › General, under Docked tabs, choose Title, or Title + count to see how many tasks are left as well.',
       },
     ],
     compare: ['stickies'],
@@ -1135,8 +1274,8 @@ export const guides: Guide[] = [
     tic: {
       heading: 'Give every list its own icon: Tic',
       body: [
-        'In Tic, the sticky-note app I make, a list can have a proper icon. Open its ⋯ menu, choose Icon, and pick an emoji or one of 12 symbols.',
-        'It sits before the title, stays there when you roll the list up, and shows on the tab when you fold the list into the edge of the screen.',
+        'In Tic, the sticky-note app I make, a list can have a proper icon. Open its ⋯ menu, choose Icon, and pick an emoji or one of 12 symbols. This picker works, so try a few.',
+        'The icon sits before the title, stays there when you roll the list up, and shows on the tab when you fold the list into the edge of the screen. Emoji you’ve used lately come first, and All emoji… opens the full set.',
         FREE,
       ],
       note: {
@@ -1164,6 +1303,18 @@ export const guides: Guide[] = [
       {
         q: 'Can I use emoji inside tasks in Tic?',
         a: 'Yes. A task is text, so you add emoji the same way as anywhere else on your Mac.',
+      },
+      {
+        q: 'Do Tic’s icons show up on my other Mac?',
+        a: 'Yes, if you’ve turned on Sync for that list. The icon travels with the list’s name and colour.',
+      },
+      {
+        q: 'Can an AI assistant choose the icon?',
+        a: 'Yes, once you’ve let it use Tic. Ask for something like “make a packing list with a suitcase icon”.',
+      },
+      {
+        q: 'How do I change or remove an icon?',
+        a: 'Open the list’s ⋯ menu and choose Icon again. Pick another one, or click Remove to go back to just the title.',
       },
     ],
     compare: ['stickies'],
@@ -1196,7 +1347,7 @@ export const guides: Guide[] = [
       {
         heading: 'Or use your Mac’s own share menu',
         body: [
-          'On macOS 15 or later, depending on your Mac, there’s a share menu built in. It works in FaceTime and in other video apps that support it.',
+          'On macOS 15 or later, depending on your Mac, there’s a share menu built in. It works in FaceTime and in other video apps that support it. In Microsoft Teams, turn it on first: open Settings › General, find Screen sharing and choose **Use macOS content sharing**.',
         ],
         steps: [
           'Start your call.',
@@ -1224,13 +1375,13 @@ export const guides: Guide[] = [
       heading: 'Cover only your private lists: Tic',
       body: [
         'Hiding every note means you can’t see them either. In Tic, the sticky-note app I make, you mark the lists nobody else should see as Private in their ⋯ menu.',
-        'Before you share, choose Cover Private Lists from Tic’s menu bar icon. Those lists show a plain cover, and the rest stay as they are. Tic can’t tell when a share starts, so you switch the cover on yourself.',
+        'Before you share, choose Cover Private Lists from Tic’s menu bar icon. Those lists show a plain cover, and the rest stay as they are. Click it in the picture to see. Tic can’t tell when a share starts, so you switch the cover on yourself.',
         FREE,
       ],
       note: {
         title: 'Before the call',
         icon: '🎥',
-        color: 'pink',
+        color: 'blue',
         tasks: [
           { t: 'Close personal tabs', done: true },
           { t: 'Turn on Cover Private Lists', done: true },
@@ -1252,6 +1403,18 @@ export const guides: Guide[] = [
       {
         q: 'Does Tic hide private lists from a share by itself?',
         a: 'Not reliably. Private lists are marked to stay out of screen captures, but reports say macOS 15.4 and later can ignore that. Use Cover Private Lists before you share.',
+      },
+      {
+        q: 'Can I make every list private?',
+        a: 'Yes. In Tic’s Settings › General, turn on Treat every list as private. Cover Private Lists then covers all of them.',
+      },
+      {
+        q: 'Does the cover work for screenshots and recordings?',
+        a: 'Yes. It’s drawn on the note itself, so anything that captures your screen gets the cover. You see it too, until you turn it off.',
+      },
+      {
+        q: 'Can an AI assistant read my private lists?',
+        a: 'If you’ve let one use Tic, yes. Private is about what shows on your screen. To keep assistants out, turn them off in Settings › AI Agents.',
       },
     ],
     compare: ['stickies'],

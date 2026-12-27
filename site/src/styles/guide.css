@@ -31,6 +31,7 @@
   .ways th, .ways td { display: block; padding: 0; border: 0; }
   .ways td::before { content: attr(data-label) ": "; }
 }
+.txt code, .qs code { padding: 0.1em 0.35em; border-radius: 0.3em; background: rgb(20 30 50 / 0.07); font: 0.86em ui-monospace, "SF Mono", Menlo, monospace; overflow-wrap: anywhere; }
 .copy { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .copy.in { display: inline-flex; margin-left: 0.25rem; }
 .copy button { padding: 0.5rem 0.95rem; border-radius: 0.6rem; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 2px 0 var(--line); font-size: 1rem; line-height: 1.3; cursor: pointer; }
@@ -190,7 +191,7 @@
 .memo .d { color: #85858b; }
 
 /* Pictures shared by the guides (GuideShot, SettingsShot) */
-.scene .term, .scene .chat p, .scene .picker, .duo .picker, .share, .roll, .pop { box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.25), 0 0.7em 1.8em rgb(10 20 40 / 0.2); }
+.scene .term, .scene .chat p, .scene .picker, .share, .roll, .pop { box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.25), 0 0.7em 1.8em rgb(10 20 40 / 0.2); }
 .scene > .set, .tset { margin-bottom: 0; }
 .tset { width: min(100%, 34em); }
 .tabs { position: relative; display: flex; justify-content: center; gap: 0.4em; padding: 0.6em; border-bottom: 1px solid rgb(0 0 0 / 0.1); }
@@ -279,21 +280,11 @@
 .split .ls { color: #1d1d1f; }
 .split .ls p { display: flex; align-items: center; gap: 0.45em; margin-top: 0.6em; font-size: 0.93em; line-height: 1.25; }
 .split .ls svg { flex: none; color: #9a9ba2; }
-.opts { position: relative; min-height: 17em; }
-.opts .menu { position: absolute; left: 11.5em; top: 2.8em; }
-.opts .menu > div { width: 21em; padding: 0.7em 0.9em; white-space: nowrap; }
 @container (max-width: 34rem) {
-  .opts { min-height: 19em; }
-  .opts .menu { left: auto; right: 0; top: 5.2em; }
   .reach { grid-template-columns: 10.5em 1fr 11.5em; }
   .talk .note { top: 8.4em; }
   .talk { min-height: 24em; }
 }
-.op { display: flex; align-items: center; gap: 0.6em; padding: 0.35em 0; }
-.menu .op > span { position: relative; margin-left: auto; padding: 0; }
-.op .sw { margin: 0; font-size: 0.8em; background-color: #d3d3d8; width: 2.5em; height: 1.5em; border-radius: 1em; }
-.op .sw.on { background-color: #7a55c7; }
-.op .penring { inset: -0.55em -0.7em; }
 .menu .penring svg { margin: 0; }
 .roll { position: relative; display: block; width: 12.5em; padding: 0.28em 0.7em; font: 1em/1.4 Helvetica, Arial, sans-serif; color: #2b2a1c; background: var(--c); }
 .rolls { display: grid; gap: 0.8em; }
@@ -333,16 +324,9 @@
 .th .nt { position: absolute; left: 12%; top: 16%; width: 34%; height: 44%; border-radius: 0; background: #fef49c; }
 .th .nt.b { left: 54%; top: 34%; background: #f7bcd0; }
 .share .btns { justify-content: flex-end; }
-.duo { display: grid; gap: 1.5rem; max-width: 22rem; margin: 1.5rem 0; }
-.duo .note { font-size: 16px; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.28), 0 0.9em 2.2em rgb(20 30 50 / 0.2); }
-.duo .picker { width: 17em; font: 15px/1.4 var(--sys); }
-.duo .picker header { justify-content: center; gap: 0.2em; padding: 0.15em; background: rgb(0 0 0 / 0.07); box-shadow: none; }
-.duo .picker header > * { flex: 1; padding: 0.15em 0; font-size: 0.95em; font-weight: 500; text-align: center; border-radius: 0.35em; background: none; }
-.duo .picker header b { background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08); }
-.duo .picker > div { grid-template-columns: repeat(6, 1fr); }
 .dock-shot { width: 100%; }
 @media (min-width: 60rem) {
-  .row > .demo, .row > .duo, .row > .dock-shot { margin-block: 0; }
+  .row > .demo, .row > .dock-shot { margin-block: 0; }
 }
 
 /* ── The Guides page ── */
@@ -444,6 +428,8 @@
 .term.light { min-height: 11.5em; background: #fdfdfd; color: #2a2c33; }
 .term.light header i { background: #c9c9cf; }
 .term.light em { margin-left: 0.6em; font: 500 1em var(--sys); color: #6a6d76; }
+.term .cp { margin-left: auto; padding: 0.15em 0.75em; border-radius: 0.45em; background: rgb(127 127 137 / 0.18); font: 500 0.95em/1.5 var(--sys); cursor: pointer; }
+.term .cp:hover { background: rgb(127 127 137 / 0.3); }
 .term.light b { color: #9a3b8f; }
 .cov-coding-agent-to-do-list .q, .cov-chatgpt-codex-to-do-list .q { top: 27%; right: 6%; }
 .cov-mcp-to-do-list { background: #cfe0ef; }

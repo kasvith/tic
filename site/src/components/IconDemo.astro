@@ -1,0 +1,40 @@
+---
+// A list and its icon picker: a pick becomes the note's icon (an emoji, or a symbol in the note's ink).
+import Note, { type NoteColor, type Task } from './Note.astro';
+import Icon from './Icon.astro';
+interface Props { note: { title: string; icon?: string; color: NoteColor; tasks: Task[] } }
+const { note } = Astro.props;
+// The icon picker's picks: emoji, and Tic's symbols (SF Symbols in the app) as their Phosphor look-alikes.
+const pickEmoji = ['🚀', '🛒', '📚', '💡', '💼', '🏠', '✈️', '🎯', '🎵', '🌱', '🐶', '☕'];
+const pickSymbols = ['shopping-cart', 'book', 'lightbulb', 'briefcase', 'house', 'airplane', 'star', 'heart', 'flag', 'bell', 'calendar', 'gift'];
+---
+
+<div data-icon-demo class="flex flex-col items-center gap-5">
+  <Note id="icon-note" {...note} interactive quick={false} width="17em" style="font-size:14px" />
+  <div class="w-[17.5rem] rounded-2xl bg-white/85 p-3 text-black shadow-lg ring-1 ring-black/5 backdrop-blur-xl">
+    <div role="group" aria-label="Icon kind" class="flex rounded-lg bg-black/5 p-0.5 text-[13px] font-medium">
+      <button type="button" data-set="kind=emoji" data-target="icon-picker" aria-pressed="true" class="flex-1 rounded-md py-1 aria-pressed:bg-white aria-pressed:shadow">Emoji</button>
+      <button type="button" data-set="kind=symbols" data-target="icon-picker" aria-pressed="false" class="flex-1 rounded-md py-1 aria-pressed:bg-white aria-pressed:shadow">Symbols</button>
+    </div>
+    <div id="icon-picker" data-kind="emoji" class="mt-3">
+      <div role="group" aria-label="Emoji" class="icon-grid emoji-grid">
+        {pickEmoji.map((e) => <button type="button" data-pick aria-pressed={e === note.icon ? 'true' : 'false'} aria-label={`Use ${e}`}>{e}</button>)}
+      </div>
+      <div role="group" aria-label="Symbols" class="icon-grid symbol-grid">
+        {pickSymbols.map((name) => <button type="button" data-pick aria-pressed="false" aria-label={`Use the ${name.replace('-', ' ')} symbol`}><Icon name={name} /></button>)}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-icon-demo]').forEach((demo) => {
+    const slot = demo.querySelector<HTMLElement>('[data-icon]');
+    demo.addEventListener('click', (event) => {
+      const pick = (event.target as Element).closest<HTMLElement>('[data-pick]');
+      if (!pick || !slot) return;
+      slot.innerHTML = pick.innerHTML;
+      demo.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b === pick)));
+    });
+  });
+</script>

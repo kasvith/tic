@@ -1,0 +1,40 @@
+---
+// A screen share: the menu bar's Cover Private Lists swaps the private list for its cover, and back.
+import Note, { type NoteColor, type Task } from './Note.astro';
+import Icon from './Icon.astro';
+interface Props { note: { title: string; icon?: string; color: NoteColor; tasks: Task[] } }
+const { note } = Astro.props;
+
+const salaryTasks: Task[] = [
+  { t: 'Pull last year’s numbers' },
+  { t: 'Draft the ask' },
+];
+---
+
+<div id="share-demo" data-cover="on" class="flex w-full flex-col items-center gap-4">
+  <p class="inline-flex items-center gap-2 rounded-full bg-[#7445d6] px-3 py-1 text-xs font-semibold text-white shadow"><Icon name="screencast" class="size-4" />Sharing your screen</p>
+  <div class="flex flex-wrap items-start justify-center gap-4">
+    <Note {...note} quick={false} width="12.5em" style="font-size:13px" />
+    <Note title="Salary review" icon="💼" color="pink" tasks={salaryTasks} private covered quick={false} width="12.5em" style="font-size:13px" />
+  </div>
+  <div class="w-60 rounded-xl bg-white/90 p-1.5 text-[13px] text-black/85 shadow-xl ring-1 ring-black/10 backdrop-blur-xl">
+    <p class="px-2.5 py-1 text-black/45">Tic</p>
+    <p class="px-2.5 py-1">New List</p>
+    <p class="px-2.5 py-1">Search Lists…</p>
+    <div class="my-1 h-px bg-black/10" />
+    <button type="button" data-cover-toggle role="menuitemcheckbox" aria-checked="true" class="flex w-full items-center gap-2 rounded-md px-2.5 py-1 text-left hover:bg-accent hover:text-on-accent">
+      <Icon name="check" class="size-3.5 [[aria-checked=false]>&]:invisible" />Cover Private Lists
+    </button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-cover-toggle]').forEach((toggle) => {
+    const demo = toggle.closest<HTMLElement>('#share-demo')!;
+    toggle.addEventListener('click', () => {
+      const on = toggle.getAttribute('aria-checked') !== 'true';
+      toggle.setAttribute('aria-checked', String(on));
+      demo.querySelectorAll('.note[data-private]').forEach((note) => note.toggleAttribute('data-covered', on));
+    });
+  });
+</script>
