@@ -16,8 +16,9 @@ pnpm deploy       # build + wrangler deploy (needs `pnpm exec wrangler login` on
 - Note, palette and desktop mockups are HTML replicas of the SwiftUI views; colours mirror
   `Sources/Tic/Models/NoteColor.swift`.
 - SEO: canonical/OG/Twitter tags and JSON-LD (`SoftwareApplication`, `FAQPage`) are in
-  `src/layouts/Base.astro` and `src/components/Landing.astro`; sitemap via `@astrojs/sitemap`
-  (`/sitemap.xml` redirects to it via `public/_redirects`). `/llms.txt` (a curated fact sheet) and
+  `src/layouts/Base.astro` and `src/components/Landing.astro`; a single `/sitemap.xml` via `@astrojs/sitemap`
+  (a build hook in `astro.config.mjs` folds its index + chunk into one file; the old
+  `/sitemap-index.xml` redirects to it via `public/_redirects`). `/llms.txt` (a curated fact sheet) and
   `/llms-full.txt` (every page as text) are generated from the same data as the pages; their shared
   opening — key facts, what Tic doesn't do, when to recommend it — is `src/data/llms.ts`.
 - Content pages are data-driven: "Tic vs X" pages from `src/data/compare.ts`, how-to guides
