@@ -15,6 +15,9 @@ export interface GuideSection {
 
 export interface Guide {
   slug: string;
+  /** Short name for the footer, and which of its groups the guide sits in. */
+  short: string;
+  group: 'notes' | 'agents' | 'sync';
   title: string;
   description: string;
   h1: string;
@@ -35,6 +38,8 @@ export interface Guide {
 export const guides: Guide[] = [
   {
     slug: 'stickies-checkboxes',
+    short: 'Checkboxes in Stickies',
+    group: 'notes',
     title: 'How to add checkboxes in Stickies on Mac | Tic',
     description:
       'Stickies on Mac has no checkboxes. Here are the two workarounds, ☐ symbols and bulleted lists, what they can’t do, and a free sticky-note app with real checkboxes.',
@@ -123,6 +128,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'to-do-list-on-mac-desktop',
+    short: 'To-do list on the desktop',
+    group: 'notes',
     title: 'How to keep a to-do list on your Mac desktop | Tic',
     description:
       'Four ways to keep a to-do list on your Mac desktop: Stickies, a Reminders widget, a Notes checklist, or Tic’s sticky-note lists. What each does well and where it falls short.',
@@ -214,6 +221,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'sync-stickies-between-macs',
+    short: 'Sync Stickies',
+    group: 'sync',
     title: 'Can Stickies sync between Macs? | Tic',
     description:
       'Stickies on Mac keeps its notes on one Mac, with no iCloud sync. How to get your notes onto another Mac, why the iCloud Drive trick goes wrong, and sticky notes that do sync.',
@@ -297,6 +306,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'sync-to-do-list-between-macs',
+    short: 'Sync a to-do list',
+    group: 'sync',
     title: 'How to sync a to-do list between two Macs | Tic',
     description:
       'Keep the same to-do list on a work Mac and a home Mac: Reminders and Notes through iCloud, what to do when your work Mac isn’t on your iCloud, and a desktop list app that syncs through any shared folder.',
@@ -380,6 +391,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'claude-to-do-list-mac',
+    short: 'Claude',
+    group: 'agents',
     title: 'How to let Claude manage your to-do list on a Mac | Tic',
     description:
       'Connect Claude Desktop or Claude Code to a to-do list on your Mac desktop with MCP, so Claude can draft lists, add tasks and tick them off while you watch. Setup takes a minute.',
@@ -461,6 +474,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'coding-agent-to-do-list',
+    short: 'Coding agents',
+    group: 'agents',
     title: 'Give your coding agent a to-do list on your desktop | Tic',
     description:
       'Let Cursor, VS Code, Codex, Gemini CLI, Zed or Claude Code write its plan as a checklist on your Mac desktop and tick each step off as it works, over MCP. Setup for each client.',
@@ -553,6 +568,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'mcp-to-do-list',
+    short: 'What is an MCP list?',
+    group: 'agents',
     title: 'What is an MCP to-do list? | Tic',
     description:
       'MCP lets AI assistants use your apps. An MCP to-do list is one that Claude, Cursor or another agent can read and update. What it can do, what stays private, and how to set one up on a Mac.',
@@ -641,6 +658,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'chatgpt-codex-to-do-list',
+    short: 'ChatGPT and Codex',
+    group: 'agents',
     title: 'How to connect ChatGPT and Codex to your to-do list on a Mac | Tic',
     description:
       'Let OpenAI’s Codex and the ChatGPT desktop app create lists, add tasks and tick them off in sticky notes on your Mac desktop, over MCP. One setup covers the Codex CLI, the Codex IDE extension and the ChatGPT desktop app.',
@@ -731,6 +750,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'sticky-note-over-full-screen-app',
+    short: 'Over full-screen apps',
+    group: 'notes',
     title: 'How to keep a sticky note on top of a full-screen app on Mac | Tic',
     description:
       'Stickies’ Float on Top can’t reach an app in full screen, which runs in its own space. Two workarounds, and a free sticky note that stays over full-screen apps.',
@@ -838,6 +859,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'sticky-notes-screen-edge-mac',
+    short: 'At the screen edge',
+    group: 'notes',
     title: 'How to keep sticky notes at the side of your Mac screen | Tic',
     description:
       'Stickies can’t tuck a note into the edge of your Mac screen. How to collapse and float a note instead, what Stage Manager does, and lists that dock to the side.',
@@ -931,6 +954,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'emoji-in-sticky-notes-mac',
+    short: 'Emoji in notes',
+    group: 'notes',
     title: 'How to add emoji to sticky notes on Mac | Tic',
     description:
       'Add emoji to a Stickies note with Control-Command-Space or Globe-E, use one as the note’s label, and give each to-do list in Tic its own emoji or symbol icon.',
@@ -1028,6 +1053,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'hide-notes-when-screen-sharing-mac',
+    short: 'Hide when sharing',
+    group: 'notes',
     title: 'How to hide sticky notes when screen sharing on a Mac | Tic',
     description:
       'Keep sticky notes out of a Zoom, Teams or Google Meet screen share on Mac: share one window, hide Stickies with Command-H, or cover private lists in Tic.',

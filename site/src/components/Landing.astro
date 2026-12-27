@@ -7,7 +7,6 @@ import InstallCard from './InstallCard.astro';
 import DockDemo from './DockDemo.astro';
 import { site, release, features, shortcuts, faqs, welcomeTasks, weekTasks, groceryTasks, agentTasks, agentChat, mcpClients } from '../data/site';
 import { competitors, comparePath } from '../data/compare';
-import { guides, guidePath } from '../data/guides';
 
 const id = (name: string) => `${site.url}/#${name}`;
 const ogImage = { '@type': 'ImageObject', url: `${site.url}/og.png`, width: 1200, height: 630 };
@@ -144,9 +143,12 @@ const kbd = 'inline-grid min-w-8 place-items-center rounded-md bg-surface px-2 p
           <Icon name="arrow-right" class="size-4 transition group-hover:translate-x-0.5" />
         </a>
         <p class="mt-5 text-sm text-muted">Free and open source{release && `, version ${release.version}`}. Needs macOS 14 Sonoma or later on Apple silicon.</p>
-        <a href={site.productHunt} target="_blank" rel="noopener" class="mt-6 flex w-fit max-sm:mx-auto">
-          <img src="https://api.producthunt.com/widgets/embed-image/v1/follow.svg?product_id=1317575&theme=light" alt="Tic - To-do lists that live on your desktop, not in a menu bar | Product Hunt" width="250" height="54" decoding="async" />
-        </a>
+        <div class="mt-6 flex flex-wrap gap-3 max-sm:flex-col max-sm:items-center">
+          <a href={site.productHunt} target="_blank" rel="noopener" class="transition hover:brightness-95">
+            <img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1250183&theme=light" alt="Upvote Tic on Product Hunt" width="250" height="54" decoding="async" />
+          </a>
+          <a href={site.coffee} target="_blank" rel="noopener" class="inline-flex h-[54px] items-center justify-center gap-2 rounded-[10px] bg-[#ffdd00] px-5 font-semibold text-black transition hover:brightness-105 max-sm:w-[250px]"><Icon name="coffee-fill" class="size-6" />Buy me a coffee</a>
+        </div>
       </div>
       <div class="relative mx-auto w-full max-w-[34rem] sm:h-[33rem]">
         <Note class="max-sm:hidden sm:absolute sm:right-0 sm:top-0" title="This week" color="pink" tasks={weekTasks} quick={false} width="15.5em" />
@@ -472,7 +474,7 @@ Groceries</code></pre>
         ))}
       </div>
       <p class="mt-6 text-muted">
-        Coming from {competitors.map((c, i) => <>{i > 0 && (i === competitors.length - 1 ? ' or ' : ', ')}<a href={comparePath(c)} class="text-fg underline underline-offset-4">{c.name}</a></>)}? See how Tic compares. Guides: {guides.map((g, i) => <>{i > 0 && ' · '}<a href={guidePath(g)} class="text-fg underline underline-offset-4">{g.h1}</a></>)}.
+        Coming from {competitors.map((c, i) => <>{i > 0 && (i === competitors.length - 1 ? ' or ' : ', ')}<a href={comparePath(c)} class="text-fg underline underline-offset-4">{c.name}</a></>)}? See how Tic compares.
       </p>
     </section>
 
@@ -482,7 +484,6 @@ Groceries</code></pre>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         <a href="#install" class:list={[btn, 'max-sm:w-full']}><Icon name="download-simple" class="size-5" />Install Tic</a>
         <a href={site.repo} class:list={[btnGhost, 'max-sm:w-full']}><Icon name="github-logo" class="size-5" />Star on GitHub</a>
-        <a href={site.coffee} class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#ffdd00] px-5 py-3 font-semibold text-black transition hover:brightness-105 max-sm:w-full"><Icon name="coffee-fill" class="size-5" />Buy me a coffee</a>
       </div>
     </section>
 </Site>

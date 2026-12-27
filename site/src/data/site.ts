@@ -40,7 +40,7 @@ export const site = {
   install: 'curl -fsSL https://tic.kasvith.me/install.sh | sh',
   changelog: 'https://github.com/kasvith/tic/blob/main/CHANGELOG.md',
   coffee: 'https://buymeacoffee.com/kasvith',
-  productHunt: 'https://www.producthunt.com/products/tic?utm_source=badge-follow&utm_medium=badge&utm_source=badge-tic',
+  productHunt: 'https://www.producthunt.com/products/tic?utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-tic',
   author: { name: 'Kasun Vithanage', url: 'https://kasvith.me', github: 'https://github.com/kasvith' },
 };
 
