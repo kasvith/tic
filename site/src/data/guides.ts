@@ -620,7 +620,7 @@ export const guides: Guide[] = [
           'This one is a single command. By default, Claude Code keeps it for the folder you run it in. The `--scope user` part makes it work in all your projects.',
         ],
         steps: [
-          'Click **Copy** on the command here. If Tic isn’t in your Applications folder, copy the one in Tic’s settings and add `--scope user` after “add”.',
+          'Click **Copy** on the command here. If Tic isn’t in your Applications folder, copy the one in Tic’s settings, which has the right path.',
           'Paste it into Terminal and press [[Return]].',
         ],
         tip: '**Already added it for one project?** In that folder, run `claude mcp remove tic` first.',
@@ -703,11 +703,9 @@ export const guides: Guide[] = [
         heading: 'Connect your agent',
         body: [
           'In Tic, open Settings, click **AI Agents** and turn on **Allow AI agents to use Tic**. Then choose your agent next to Client.',
-          '**VS Code:** click **Add to VS Code**. It asks if you trust the server the first time it starts.',
-          '**Claude Code:** copy the command, add `--scope user` after “add” so it works in every project, and run it in Terminal.',
-          '**Codex, Gemini CLI and Zed:** click **Copy**, then **Open Config File**, and paste.',
-          '**Grok Build:** choose Cursor, its old name, then copy and paste the same way. It still reads Cursor’s file.',
-          '**Devin Desktop:** choose Windsurf, its old name, and click **Copy**. Paste into `~/.config/devin/mcp_config.json`, because the file Tic opens is the old one.',
+          '**VS Code and Grok Build (formerly Cursor):** click the Add button. VS Code asks if you trust the server the first time it starts.',
+          '**Claude Code:** copy the command and run it once in Terminal. It then works in all your projects.',
+          '**Codex, Gemini CLI, Zed and Devin Desktop (formerly Windsurf):** click **Copy**, then **Open Config File**, and paste.',
         ],
         tip: '**Does the file already have other servers in it?** Add only the tic entry beside them.',
       },
@@ -775,7 +773,7 @@ export const guides: Guide[] = [
       },
       {
         q: 'What happened to Cursor and Windsurf?',
-        a: 'They have new names. Cursor became Grok Build in November 2026, and Windsurf became Devin Desktop in June 2026. Tic’s settings still list them under the old ones.',
+        a: 'They have new names. Cursor became Grok Build in November 2026, and Windsurf became Devin Desktop in June 2026. Tic’s settings show both, from version 0.12.2 on. If you only see the old names, update Tic first.',
       },
       {
         q: 'Can two agents share a list?',
@@ -830,7 +828,7 @@ export const guides: Guide[] = [
         steps: [
           'Install Tic, press [[Command]] [[Comma]] to open Settings and click **AI Agents**.',
           'Turn on **Allow AI agents to use Tic**.',
-          'Choose your assistant next to Client and follow the setup it shows. VS Code takes one click. The others take one paste.',
+          'Choose your assistant next to Client and follow the setup it shows. VS Code and Grok Build take one click. The others take one paste.',
           'Restart the assistant if it asks, then ask it to make you a list.',
         ],
       },

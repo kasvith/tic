@@ -20,7 +20,7 @@ export const llmsOverview = (): string[] => [
   '- Updates: from version 0.9.0, Tic shows Update Available in its menu bar menu, lists what’s new since your version, and installs the update itself.',
   '- Data: a local SQLite file at ~/Library/Application Support/Tic/tic.sqlite. Nothing leaves the Mac unless the user turns on sync for a list.',
   '- Sync between Macs: optional and per list. Tic syncs through a folder the Macs already share (iCloud Drive by default, or Dropbox, Google Drive, OneDrive or Syncthing). No account or server. Which lists are open, and where they sit, stay per Mac. Marked experimental in the app.',
-  '- AI agents: an optional local MCP server lets Claude, Cursor, VS Code, Zed and the Codex or Gemini CLIs create notes, add and tick tasks, and more. Off by default; set up in Settings › AI Agents.',
+  '- AI agents: an optional local MCP server lets Claude, Codex, VS Code, Grok Build (formerly Cursor), Devin Desktop (formerly Windsurf), Zed and Gemini CLI create notes, add and tick tasks, and more. Off by default; set up in Settings › AI Agents.',
   '- Edge dock: drag a list to the left or right edge of a display and it folds into a thin tab above every window. Hover shows its name, a click opens the list, and it slides back by itself a second after the pointer leaves it.',
   '- Full-screen apps: a pinned list can stay on top of apps in full screen (its ⋯ options › Over full-screen apps).',
   '- Private lists: a list marked Private is left out of screenshots and screen shares by capture tools that honour macOS’s exclusion flag. Some don’t, so Cover Private Lists in the menu bar swaps every private list for a plain cover. Tic doesn’t detect a share starting; the user turns the cover on.',

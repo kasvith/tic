@@ -109,12 +109,12 @@ export const agentChat: ChatTurn[] = [
 export const mcpClients: { name: string; icon: string }[] = [
   { name: 'Claude', icon: 'sparkle' },
   { name: 'Claude Code', icon: 'terminal-window' },
-  { name: 'Cursor', icon: 'cursor' },
+  { name: 'Grok Build', icon: 'cursor' },
   { name: 'VS Code', icon: 'code' },
   { name: 'Zed', icon: 'lightning' },
   { name: 'Codex CLI', icon: 'terminal-window' },
   { name: 'Gemini CLI', icon: 'sparkle' },
-  { name: 'Windsurf', icon: 'wind' },
+  { name: 'Devin Desktop', icon: 'wind' },
 ];
 
 // `isNew` marks what arrived in the latest release (a New badge on the landing page).
@@ -146,7 +146,7 @@ export const features: { id: string; title: string; body: string; isNew?: boolea
   {
     id: 'agents',
     title: 'Let your AI agent draft the list',
-    body: 'Tic speaks MCP, so Claude, Cursor, Zed and the Codex or Gemini CLIs can create notes, draft tasks and tick them off — live on your desktop. It’s off by default, with one-click setup for each client.',
+    body: 'Tic speaks MCP, so Claude, Codex, Grok Build, Zed and Gemini CLI can create notes, draft tasks and tick them off — live on your desktop. It’s off by default, with a one-click or copy-paste setup for each.',
   },
   {
     id: 'images',
@@ -237,7 +237,7 @@ export const faqs = [
   },
   {
     q: 'Can AI agents add tasks to Tic?',
-    a: 'Yes. Turn it on in Tic’s Settings, under AI Agents, and agents like Claude, Cursor, VS Code, Zed and the Codex or Gemini CLIs can create notes, draft tasks, tick them off and more. The same tab gives you a one-click or copy-paste setup for each. It is off by default and runs entirely on your Mac.',
+    a: 'Yes. Turn it on in Tic’s Settings, under AI Agents, and agents like Claude, Codex, VS Code, Grok Build (formerly Cursor), Zed and Gemini CLI can create notes, draft tasks, tick them off and more. The same tab gives you a one-click or copy-paste setup for each. It is off by default and runs entirely on your Mac.',
     link: { href: '/guides/claude-to-do-list-mac/', label: 'How to set it up with Claude' },
   },
   {

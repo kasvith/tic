@@ -82,7 +82,7 @@ const copy = ({
   'chatgpt-codex-to-do-list:1': full(toml),
   'coding-agent-to-do-list:1': plan,
 } as Record<string, string>)[`${g.slug}:${at}`];
-const allow = (on: boolean, ring = false) => ({ l: 'Allow AI agents to use Tic', s: 'Lets Claude, Cursor and other MCP clients draft and tick your lists.', on, ring });
+const allow = (on: boolean, ring = false) => ({ l: 'Allow AI agents to use Tic', s: 'Lets Claude, Codex and other MCP clients draft and tick your lists.', on, ring });
 const cloud = (hit: string) => [
   { l: 'Photos', on: true, icon: ['flower-fill', '#f0a020'] as [string, string] },
   { l: 'Notes', on: true, ring: hit === 'Notes', icon: ['note-fill', '#e8b820'] as [string, string] },
