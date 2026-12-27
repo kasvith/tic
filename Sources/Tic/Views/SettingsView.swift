@@ -242,7 +242,7 @@ private struct AgentsSettings: View {
             Section {
                 Toggle(isOn: Binding(get: { model.mcpEnabled }, set: { model.setMCPEnabled($0) })) {
                     Text("Allow AI agents to use Tic")
-                    Text("Lets Claude, Cursor and other MCP clients draft and tick your lists.")
+                    Text("Lets Claude, Codex and other MCP clients draft and tick your lists.")
                 }
                 LabeledContent("Status") {
                     HStack(spacing: 6) {
@@ -253,7 +253,7 @@ private struct AgentsSettings: View {
             }
             Section {
                 Picker("Client", selection: $selection) {
-                    ForEach(clients, id: \.id) { Text($0.name).tag($0.id) }
+                    ForEach(clients, id: \.id) { Text($0.label).tag($0.id) }
                 }
                 VStack(alignment: .leading, spacing: 10) {
                     Text(client.detail).foregroundStyle(.secondary)
@@ -303,7 +303,7 @@ private struct AgentsSettings: View {
         copied = true
     }
 
-    /// Opens a client install deeplink (Cursor / VS Code).
+    /// Opens a client install deeplink (Grok Build / VS Code).
     private func open(_ link: String) {
         if let url = URL(string: link) { NSWorkspace.shared.open(url) }
     }

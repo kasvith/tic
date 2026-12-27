@@ -16,8 +16,11 @@ struct MCPClient: Identifiable, Sendable {
     let snippet: String
     /// A one-click "Add to <app>" URL, for clients that support an install deeplink.
     var deeplink: String? = nil
+    /// What the app was called before, so people looking for the old name still find it.
+    var formerly: String?
 
     var name: String { id }
+    var label: String { formerly.map { "\(name) (formerly \($0))" } ?? name }
     var configPath: String? { if case let .configFile(path) = install { return path } else { return nil } }
 }
 
@@ -43,11 +46,12 @@ enum MCPClients {
         }
         """
 
-        // One-click install URLs. Cursor takes base64 of the inner server config; VS Code takes the
+        // One-click install URLs. Grok Build (which kept Cursor's scheme and config file when it was renamed)
+        // takes base64 of the inner server config; VS Code takes the
         // URL-encoded server object. Both open the app and pre-fill the config.
-        let cursorConfig = "{\"command\":\"\(exe)\",\"args\":[\"--mcp\"]}"
-        let cursorLink = "cursor://anysphere.cursor-deeplink/mcp/install?name=tic&config="
-            + urlEncode(Data(cursorConfig.utf8).base64EncodedString())
+        let grokConfig = "{\"command\":\"\(exe)\",\"args\":[\"--mcp\"]}"
+        let grokLink = "cursor://anysphere.cursor-deeplink/mcp/install?name=tic&config="
+            + urlEncode(Data(grokConfig.utf8).base64EncodedString())
         let vscodeObject = "{\"name\":\"tic\",\"command\":\"\(exe)\",\"args\":[\"--mcp\"]}"
         let vscodeLink = "vscode:mcp/install?" + urlEncode(vscodeObject)
 
@@ -58,14 +62,14 @@ enum MCPClients {
                 snippet: mcpServers),
 
             MCPClient(id: "Claude Code",
-                detail: "Run this once in your terminal.",
+                detail: "Run this once in your terminal. Tic then works in all your projects.",
                 install: .command,
-                snippet: "claude mcp add tic -- \"\(exe)\" --mcp"),
+                snippet: "claude mcp add --scope user tic -- \"\(exe)\" --mcp"),
 
-            MCPClient(id: "Cursor",
-                detail: "Click Add to Cursor, or paste this into Cursor's MCP config.",
+            MCPClient(id: "Grok Build",
+                detail: "Click Add to Grok Build, or paste this into its MCP config.",
                 install: .configFile(path: "~/.cursor/mcp.json"),
-                snippet: mcpServers, deeplink: cursorLink),
+                snippet: mcpServers, deeplink: grokLink, formerly: "Cursor"),
 
             MCPClient(id: "VS Code",
                 detail: "Click Add to VS Code, or run this once in a terminal.",
@@ -87,10 +91,10 @@ enum MCPClients {
                 install: .configFile(path: "~/.gemini/settings.json"),
                 snippet: mcpServers),
 
-            MCPClient(id: "Windsurf",
-                detail: "Add this to Windsurf's MCP config, then refresh.",
-                install: .configFile(path: "~/.codeium/windsurf/mcp_config.json"),
-                snippet: mcpServers),
+            MCPClient(id: "Devin Desktop",
+                detail: "Add this to Devin's MCP config, then refresh.",
+                install: .configFile(path: "~/.config/devin/mcp_config.json"),
+                snippet: mcpServers, formerly: "Windsurf"),
 
             MCPClient(id: "Zed",
                 detail: "Add this to your Zed settings.",
@@ -99,7 +103,8 @@ enum MCPClients {
                 {
                   "context_servers": {
                     "tic": {
-                      "command": { "path": "\(exe)", "args": ["--mcp"] }
+                      "command": "\(exe)",
+                      "args": ["--mcp"]
                     }
                   }
                 }
