@@ -1,0 +1,36 @@
+---
+// A settings window for the guides' pictures: System Settings (a sidebar), or Tic's own (tabs along the top).
+import Icon from './Icon.astro';
+import { pen } from '../data/pen';
+interface Row { l: string; s?: string; v?: string; on?: boolean; ring?: boolean; icon?: [string, string]; dot?: string; plus?: boolean }
+interface Props { tic?: boolean; on: string; title?: string; rows: Row[]; code?: string; buttons?: string[]; ringButton?: boolean }
+const { tic = false, on, title, rows, code, buttons = [], ringButton = false } = Astro.props;
+const side: [string, string, string][] = [['wifi-high-bold', 'Wi-Fi', '#1a7cf0'], ['bell-fill', 'Notifications', '#e5483d'], ['gear-six-fill', 'General', '#85888f'], ['desktop-fill', 'Desktop & Dock', '#1d1d1f'], ['keyboard-fill', 'Keyboard', '#85888f'], ['hand-palm-fill', 'Privacy', '#1a7cf0']];
+const tabs: [string, string][] = [['gear-six', 'General'], ['arrows-clockwise', 'Sync'], ['sparkle', 'AI Agents']];
+---
+
+<div class:list={['win', tic ? 'tset' : 'set']}>
+  {tic
+    ? <div class="tabs"><div class="lights"><i /><i /><i /></div>{tabs.map(([n, l]) => <span class:list={{ on: l === on }}><Icon name={n} />{l}</span>)}</div>
+    : <aside><div class="lights"><i /><i /><i /></div>{on === 'iCloud' && <p class="on"><b style="background:#9aa0a8"><Icon name="user-fill" /></b>Your name</p>}{side.slice(0, on === 'iCloud' ? 5 : 6).map(([n, l, c]) => <p class:list={{ on: l === on }}><b style={`background:${c}`}><Icon name={n} /></b>{l}</p>)}</aside>}
+  <div class="pane">
+    {title && <h4>{title}</h4>}
+    <div class="srows">
+      {rows.map((r) => (
+        <div>
+          {r.icon && <b class="ap" style={`background:${r.icon[1]}`}><Icon name={r.icon[0]} /></b>}
+          {r.dot && <i class="dot" style={`background:${r.dot}`} />}
+          <span class="lb">{r.l}{r.s && <small>{r.s}</small>}</span>
+          <span class="ct">
+            {r.v && <span class="val">{r.v}<Icon name="caret-up-down" /></span>}
+            {r.on !== undefined && <i class:list={['sw', { on: r.on }]} />}
+            {r.plus && <span class="pm">+</span>}
+            {r.ring && <em class="penring" set:html={r.v ? pen.ringwide : pen.ring} />}
+          </span>
+        </div>
+      ))}
+    </div>
+    {code && <pre>{code}</pre>}
+    {buttons.length > 0 && <div class="btns">{buttons.map((b, i) => <span class:list={{ pri: b.startsWith('Add') }}>{b}{ringButton && i === 0 && <em class="penring" set:html={pen.ring} />}</span>)}</div>}
+  </div>
+</div>

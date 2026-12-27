@@ -29,9 +29,9 @@ export const GET: APIRoute = () => {
       '',
       `${site.url}${guidePath(g)}`,
       '',
-      `Short answer: ${g.answer}`,
+      `Short answer: ${plain(g.answer)}`,
       '',
-      ...(g.intro ? [g.intro, ''] : []),
+      ...(g.intro ? [plain(g.intro), ''] : []),
       ...g.sections.flatMap((s) => [
         `#### ${s.heading}`,
         '',

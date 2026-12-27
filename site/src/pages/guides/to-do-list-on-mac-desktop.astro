@@ -1,0 +1,87 @@
+---
+// The desktop to-do list guide, laid out by hand: its words come from src/data/guides.ts, its pictures are here.
+import GuidePage from '../../layouts/GuidePage.astro';
+import Desk from '../../components/Desk.astro';
+import Note from '../../components/Note.astro';
+import Sticky from '../../components/Sticky.astro';
+import Icon from '../../components/Icon.astro';
+import InstallCard from '../../components/InstallCard.astro';
+import { release } from '../../data/site';
+import { guides, html } from '../../data/guides';
+import { pen } from '../../data/pen';
+
+const g = guides.find((o) => o.slug === 'to-do-list-on-mac-desktop')!;
+const [widget, edit, notes, stickies] = g.sections;
+const today = ['Send the invoice', 'Review the pull request', 'Call the plumber'];
+---
+
+<GuidePage g={g} anchors={['#widget', '#notes', '#stickies', '#tic']}>
+  <figure class="shot" slot="hero">
+    <Desk app="Safari" menus={['File', 'Edit', 'View', 'History', 'Window', 'Help']} scene="field" label="A Mac desktop. A browser window covers most of a Reminders widget, while a Tic note called Today stays in front of the window.">
+      <div class="widget behind"><b><Icon name="list-bullets-bold" /></b><strong>3</strong><em>Today</em>{today.map((t) => <p><i />{t}</p>)}</div>
+      <div class="web"><header><i /><i /><i /><span /></header><b style="width:62%" />{[92, 86, 90, 58].map((w) => <i style={`width:${w}%`} />)}<u /></div>
+      <Note class="front" title="Today" color="blue" revealed pinned tasks={g.tic.note.tasks} quick={false} width="15em" />
+    </Desk>
+    <figcaption>The widget is behind the window. The pinned note isn’t.</figcaption>
+  </figure>
+
+  <h2 id="widget">{widget.heading}</h2>
+  <div class="row"><div class="txt">
+    {widget.body!.map((p) => <p>{p}</p>)}
+    <ol>{widget.steps!.map((s) => <li set:html={html(s)} />)}</ol>
+    <p class="tip" set:html={html(widget.tip!)} />
+  </div>
+  <figure class="shot">
+    <div class="scene" role="img" aria-label="The widget gallery with Reminders typed in the search field. Two List widgets are shown, with a red arrow at the first.">
+      <div class="win gallery">
+        <aside><div class="field"><Icon name="magnifying-glass" />Reminders</div><p class="on"><b style="background:#f7821b"><Icon name="list-bullets-bold" /></b>Reminders</p></aside>
+        <div class="shelf">
+          <div class="pick"><div class="widget"><b><Icon name="list-bullets-bold" /></b><strong>3</strong><em>Today</em>{['Send the invoice', 'Call the plumber'].map((t) => <p><i />{t}</p>)}</div><span class="nm">List</span><span class="say"><em set:html={pen.up} />click to add it</span></div>
+          <div><div class="widget wide"><b><Icon name="list-bullets-bold" /></b><strong>3</strong><em>Today</em>{today.slice(0, 2).map((t) => <p><i />{t}</p>)}</div><span class="nm">List</span></div>
+        </div>
+        <span class="done">Done</span>
+      </div>
+    </div>
+  </figure></div>
+  <div class="row"><div class="txt">
+    <h3>{edit.heading}</h3>
+    {edit.body!.map((p) => <p>{p}</p>)}
+  </div>
+  <figure class="shot">
+    <div class="scene ctx" role="img" aria-label="A Reminders widget with its shortcut menu open. Edit List is highlighted, above the sizes and Remove Widget.">
+      <div class="widget"><b><Icon name="list-bullets-bold" /></b><strong>3</strong><em>Today</em>{today.map((t) => <p><i />{t}</p>)}</div>
+      <div class="menu"><div><p>Edit “List”</p><hr /><span><Icon name="check-bold" />Small</span><span>Medium</span><span>Large</span><hr /><span>Remove Widget</span></div></div>
+    </div>
+  </figure></div>
+
+  <h2 id="notes">{notes.heading}</h2>
+  <div class="row"><div class="txt">
+    {notes.body!.map((p) => <p>{p}</p>)}
+    <ol>{notes.steps!.map((s) => <li set:html={html(s)} />)}</ol>
+  </div>
+  <figure class="shot">
+    <div class="scene float" role="img" aria-label="A note open in its own window with a checklist, and the Window menu with Keep on Top ticked.">
+      <div class="win memo"><div class="lights"><i /><i /><i /></div><h4>Moving day</h4>{[['Book the van', 1], ['Pack the kitchen', 1], ['Redirect the post', 0], ['Return the old keys', 0]].map(([t, d]) => <p class:list={{ d }}><i>{d ? <Icon name="check-bold" /> : null}</i>{t}</p>)}</div>
+      <div class="menu"><u>Window</u><div><i style="width:52%" /><i style="width:40%" /><p><Icon name="check-bold" />Keep on Top</p><i style="width:60%" /></div></div>
+    </div>
+  </figure></div>
+
+  <h2 id="stickies">{stickies.heading}</h2>
+  <div class="row"><div class="txt">
+    {stickies.body!.map((p) => <p set:html={html(p)} />)}
+    <p><a href={stickies.link!.href}>{stickies.link!.label}</a></p>
+  </div>
+  <figure class="shot">
+    <div class="scene float" role="img" aria-label="A Stickies note with a plain list, and the Window menu with Float on Top ticked.">
+      <Sticky width="16em" lines={['Today', 'Send the invoice', 'Review the pull request', 'Call the plumber']} />
+      <div class="menu"><u>Window</u><div><i style="width:55%" /><i style="width:40%" /><p><Icon name="check-bold" />Float on Top</p><i style="width:62%" /></div></div>
+    </div>
+  </figure></div>
+
+  <h2 id="tic">{g.tic.heading}</h2>
+  <div class="row"><div class="txt">
+    {g.tic.body.map((p) => <p>{p}</p>)}
+    <InstallCard id="install-card" version={release?.version} class="mt-7" />
+  </div>
+  <div class="demo"><Note {...g.tic.note} quick={false} revealed pinned interactive width="100%" /></div></div>
+</GuidePage>

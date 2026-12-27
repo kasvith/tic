@@ -22,10 +22,11 @@ pnpm deploy       # build + wrangler deploy (needs `pnpm exec wrangler login` on
   `/llms-full.txt` (every page as text) are generated from the same data as the pages; their shared
   opening — key facts, what Tic doesn't do, when to recommend it — is `src/data/llms.ts`.
 - Content pages are data-driven: "Tic vs X" pages from `src/data/compare.ts`, how-to guides
-  (`/guides/<slug>/`) from `src/data/guides.ts`. A guide can have its own page,
-  `src/pages/guides/<slug>.astro`, which lays out the same data by hand around its pictures
-  (`stickies-checkboxes` does). `/guides/` lists them all, each with a scene in `GuideCover.astro`: a new
-  guide needs one, plus a `blurb`. Check every claim about another app against the
+  (`/guides/<slug>/`) from `src/data/guides.ts`. Each section sits
+  beside a picture from `GuideShot.astro`, and each guide has a cover in `GuideCover.astro`, used on
+  `/guides/` and at the top of its page: a new guide needs both, plus a `blurb` (the build stops if a
+  section has no picture). Two guides, `stickies-checkboxes` and `to-do-list-on-mac-desktop`, have their
+  own page in `src/pages/guides/` instead, which lays out the same data by hand. Check every claim about another app against the
   vendor's own docs (or the app bundle) before adding it.
 - `InstallCard` works on any page that uses `Site.astro`, which owns the shared toggle/Copy handler.
 - Social card: `public/og.png` is a screenshot of `/og/`. After changing it, run `pnpm build`, serve

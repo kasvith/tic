@@ -4,31 +4,18 @@
 import Note, { type NoteColor, type Task } from './Note.astro';
 import Sticky from './Sticky.astro';
 import Icon from './Icon.astro';
+import Hills from './Hills.astro';
 import { guides } from '../data/guides';
 interface Props { slug: string }
 const { slug } = Astro.props;
 const tic = guides.find((g) => g.slug === slug)!.tic.note as { title: string; icon?: string; color: NoteColor; tasks: Task[] };
-const sky: Record<string, string[]> = {
-  day: ['#bcd4e4', '#f6ead2', '#9dbccb', '#6f9da3', '#437a78', '#285755'],
-  dusk: ['#f0c9a4', '#fdf0d8', '#dd9c86', '#b56f78', '#7b4b67', '#472f50'],
-  night: ['#263a5e', '#e9e6d6', '#2f4a70', '#27405f', '#1c304b', '#132238'],
-  field: ['#d8e6d2', '#fbf3cf', '#b4cf9d', '#86b077', '#55875a', '#2f5e43'],
-  sand: ['#cfe3e8', '#fff6de', '#ead9b6', '#d9bd8c', '#bd9763', '#8a6b48'],
-};
-const scene = ({ 'stickies-checkboxes': 'day', 'to-do-list-on-mac-desktop': 'field', 'keep-stickies-on-desktop-mac': 'dusk', 'sticky-notes-screen-edge-mac': 'sand', 'emoji-in-sticky-notes-mac': 'field', 'hide-notes-when-screen-sharing-mac': 'night', 'claude-to-do-list-mac': 'dusk', 'coding-agent-to-do-list': 'night', 'chatgpt-codex-to-do-list': 'sand' } as Record<string, string>)[slug];
-const c = scene ? sky[scene] : [];
+const scene = ({ 'stickies-checkboxes': 'day', 'to-do-list-on-mac-desktop': 'field', 'keep-stickies-on-desktop-mac': 'dusk', 'sticky-notes-screen-edge-mac': 'sand', 'emoji-in-sticky-notes-mac': 'field', 'hide-notes-when-screen-sharing-mac': 'night', 'claude-to-do-list-mac': 'dusk', 'coding-agent-to-do-list': 'night', 'chatgpt-codex-to-do-list': 'sand' } as Record<string, 'day' | 'dusk' | 'night' | 'field' | 'sand'>)[slug];
 const note = { title: tic.title, icon: tic.icon, color: tic.color, tasks: tic.tasks, quick: false as const };
 ---
 
 <div class:list={['cov', `cov-${slug}`]} aria-hidden="true" inert>
   <div class="cov-in">
-    {scene && (
-      <svg class="hills" viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice">
-        <rect width="800" height="500" fill={c[0]} /><circle cx="630" cy="130" r="40" fill={c[1]} />
-        <path fill={c[2]} d="M0 266C90 220 170 206 262 244S430 292 520 244 690 180 800 226V500H0Z" /><path fill={c[3]} d="M0 336C120 282 220 298 320 332S520 366 620 316 740 282 800 298V500H0Z" />
-        <path fill={c[4]} d="M0 396C110 366 190 358 300 392S500 436 610 390 750 362 800 372V500H0Z" /><path fill={c[5]} d="M0 454C140 412 260 430 380 452S640 464 800 428V500H0Z" />
-      </svg>
-    )}
+    {scene && <Hills scene={scene} />}
 
     {slug === 'stickies-checkboxes' && <>
       <Sticky class="p" width="15em" lines={['Weekend', '☑ Reply to Sam', '☑ Book the car', '☐ Pack for the trip', '☐ Water the plants']} />

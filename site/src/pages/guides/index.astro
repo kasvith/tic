@@ -5,8 +5,7 @@ import Site from '../../layouts/Site.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import GuideCover from '../../components/GuideCover.astro';
 import { site } from '../../data/site';
-import { guides, guidePath, type Guide } from '../../data/guides';
-const tidy = (t: string) => t.replace(/to-do|full-screen/g, '<span class="nw">$&</span>'); // never break at the hyphen
+import { guides, guidePath, tidy, type Guide } from '../../data/guides';
 const [first, ...rest] = guides;
 const groups: [Guide['group'], string, string][] = [
   ['notes', 'Sticky notes', 'Get more out of Stickies, and find out where it stops.'],

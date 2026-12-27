@@ -1,0 +1,15 @@
+---
+// A guide's table. With `anchors`, each row's name links to its section (the "ways to do it" table at the top).
+import type { Guide } from '../data/guides';
+interface Props { table: NonNullable<Guide['table']>; anchors?: string[] }
+const { table, anchors } = Astro.props;
+---
+
+<table class="ways">
+  <thead><tr>{table.head.map((h) => <th scope="col">{h || <span class="sr-only">Feature</span>}</th>)}</tr></thead>
+  <tbody>
+    {table.rows.map(([way, ...cells], i) => (
+      <tr><th scope="row">{anchors ? <a href={anchors[i]}>{way}</a> : way}</th>{cells.map((c, n) => <td data-label={table.head[n + 1]}>{c === 'Yes' ? <b>{c}</b> : c}</td>)}</tr>
+    ))}
+  </tbody>
+</table>

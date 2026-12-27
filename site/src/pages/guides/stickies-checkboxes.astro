@@ -1,61 +1,30 @@
 ---
 // The checkbox guide, laid out by hand: its words come from src/data/guides.ts, its pictures are here.
-import '../../styles/guide.css';
-import Site from '../../layouts/Site.astro';
-import Crumbs from '../../components/Crumbs.astro';
+import GuidePage from '../../layouts/GuidePage.astro';
+import Desk from '../../components/Desk.astro';
 import Note from '../../components/Note.astro';
 import Sticky from '../../components/Sticky.astro';
 import Icon from '../../components/Icon.astro';
 import InstallCard from '../../components/InstallCard.astro';
-import { site, release } from '../../data/site';
-import { guides, guidePath, html } from '../../data/guides';
-import { guideLd } from '../../data/guideLd';
+import { release } from '../../data/site';
+import { guides, html } from '../../data/guides';
 import { pen } from '../../data/pen';
 
 const g = guides.find((o) => o.slug === 'stickies-checkboxes')!;
-const next = guides.find((o) => o.slug === 'to-do-list-on-mac-desktop')!;
 const [paste, type, real, notes] = g.sections;
-const date = new Date(g.modified).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const week = ['This week', '☑ Reply to Sam', '☑ Book the car service', '☑ Cancel the milk', '☑ Call the bank', '☑ Send the invoice', '☐ Water the plants', '☑ Take the bins out', '☑ Haircut', '☑ Return the parcel'];
 ---
 
-<Site title={g.title} description={g.description} jsonLd={guideLd(g)}>
-  <article class="post">
-    <Crumbs here={g.short} />
-    <div class="row head"><div class="txt">
-      <h1>{g.h1}</h1>
-      <p class="by"><img src="/kasun.webp" alt="" width="44" height="44" /><span>By <a href={site.author.url}>Kasun</a>, who makes Tic<br /><time datetime={g.modified}>Updated {date}</time></span></p>
-
-      <p class="lead">{g.answer}</p>
-      <p>{g.intro}</p>
-    </div>
-
-    <figure class="shot">
-      <div class="desk" role="img" aria-label="A Mac desktop with two notes. In the Stickies note the boxes are typed characters. In the Tic note they are real checkboxes and two are ticked.">
-        <svg class="hills" viewBox="0 0 800 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <rect width="800" height="460" fill="#bcd4e4" /><circle cx="610" cy="150" r="42" fill="#f6ead2" />
-          <path fill="#9dbccb" d="M0 236C90 190 170 176 262 214S430 262 520 214 690 150 800 196V460H0Z" />
-          <path fill="#6f9da3" d="M0 300C120 246 220 262 320 296S520 330 620 280 740 246 800 262V460H0Z" />
-          <path fill="#437a78" d="M0 356C110 326 190 318 300 352S500 396 610 350 750 322 800 332V460H0Z" />
-          <path fill="#285755" d="M0 414C140 372 260 390 380 412S640 424 800 388V460H0Z" />
-        </svg>
-        <div class="menubar"><Icon name="apple-logo-fill" /><b>Stickies</b><span>File</span><span>Edit</span><span>Font</span><span class="wide">Color</span><span class="wide">Window</span><span class="wide">Help</span><i /><Icon name="wifi-high-bold" /><Icon name="battery-high" /><span>Fri 9:41</span></div>
+<GuidePage g={g} anchors={['#paste', '#shortcut', '#real']}>
+    <figure class="shot" slot="hero">
+      <Desk app="Stickies" menus={['File', 'Edit', 'Font', 'Color', 'Window', 'Help']} scene="day" label="A Mac desktop with two notes. In the Stickies note the boxes are typed characters. In the Tic note they are real checkboxes and two are ticked.">
         <div class="pair">
           <Sticky width="100%" lines={['Weekend', '☑ Reply to Sam', '☑ Book the car', '☐ Pack for the trip', '☐ Water the plants']} />
           <Note title="Weekend" color="green" tasks={[{ t: 'Reply to Sam', done: true }, { t: 'Book the car', done: true }, { t: 'Pack for the trip' }, { t: 'Water the plants' }]} quick={false} width="100%" />
         </div>
-      </div>
+      </Desk>
       <figcaption>Left: boxes typed into Stickies. Right: real ones, in Tic.</figcaption>
-    </figure></div>
-
-    <table class="ways">
-      <thead><tr>{g.table!.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
-      <tbody>
-        {g.table!.rows.map(([way, ...cells], i) => (
-          <tr><th scope="row"><a href={['#paste', '#shortcut', '#real'][i]}>{way}</a></th>{cells.map((c, n) => <td data-label={g.table!.head[n + 1]}>{c === 'Yes' ? <b>{c}</b> : c}</td>)}</tr>
-        ))}
-      </tbody>
-    </table>
+    </figure>
 
     <h2 id="paste">{paste.heading}</h2>
     <div class="row low"><div class="txt">
@@ -125,26 +94,16 @@ const week = ['This week', '☑ Reply to Sam', '☑ Book the car service', '☑ 
       <InstallCard id="install-card" version={release?.version} class="mt-7" />
     </div>
     <div class="demo"><Note {...g.tic.note} quick={false} interactive width="100%" /></div></div>
-
-    <h2>Common questions</h2>
-    <div class="qs">{g.faqs.map((f) => <div><h3>{f.q}</h3><p set:html={html(f.a)} /></div>)}</div>
-
-    <p class="next">Something here doesn’t match your Mac? <a href={`${site.repo}/issues`}>Tell me on GitHub</a> and I’ll fix it.<br />Next: <a href={guidePath(next)}>{next.h1}</a></p>
-  </article>
-</Site>
+</GuidePage>
 
 <script>
   document.addEventListener('click', (event) => {
-    const target = event.target as Element;
-    const copy = target.closest<HTMLElement>('[data-box]');
+    const copy = (event.target as Element).closest<HTMLElement>('[data-box]');
     if (copy) {
       const label = copy.querySelector('span')!;
       const was = (copy.dataset.was ??= label.textContent!);
       navigator.clipboard.writeText(copy.dataset.box!).then(() => (label.textContent = 'Copied'), () => (label.textContent = 'Couldn’t copy. Select the box and press ⌘C')).then(() => setTimeout(() => (label.textContent = was), 2500));
     }
-    const check = target.closest('button.cb');
-    if (!check) return;
-    check.setAttribute('aria-pressed', String(check.closest('.task')!.toggleAttribute('data-done')));
   });
   document.querySelector<HTMLTextAreaElement>('[data-cbx]')?.addEventListener('input', (event) => {
     const box = event.target as HTMLTextAreaElement;

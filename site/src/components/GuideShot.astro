@@ -1,0 +1,141 @@
+---
+// The picture beside each section of a guide, by the guide's slug and the section's place in it ("tic" is the closing
+// one, a note that works). Styles are in styles/guide.css.
+import Note, { type NoteColor, type Task } from './Note.astro';
+import Sticky from './Sticky.astro';
+import Icon from './Icon.astro';
+import Desk from './Desk.astro';
+import DockDemo from './DockDemo.astro';
+import SettingsShot from './SettingsShot.astro';
+import type { Guide } from '../data/guides';
+import { pen } from '../data/pen';
+interface Props { g: Guide; at: number | 'tic' }
+const { g, at } = Astro.props;
+const is = (...keys: string[]) => keys.includes(`${g.slug}:${at}`);
+const note = g.tic.note as { title: string; icon?: string; color: NoteColor; tasks: Task[] };
+const still = { ...note, quick: false as const };
+
+const labels: Record<string, string> = {
+  'keep-stickies-on-desktop-mac:0': 'Login Items in System Settings, with Stickies in the list of items that open at login and the add button circled in red.',
+  'keep-stickies-on-desktop-mac:1': 'A Stickies note with the Window menu open and Float on Top ticked.',
+  'keep-stickies-on-desktop-mac:2': 'The Dock menu for Stickies, with All Desktops ticked under Assign To.',
+  'keep-stickies-on-desktop-mac:3': 'Desktop & Dock in System Settings, with Click wallpaper to reveal desktop set to Only in Stage Manager.',
+  'sync-stickies-between-macs:0': 'A Stickies note with the File menu open and Export All to Notes chosen.',
+  'sync-stickies-between-macs:1': 'The iCloud list in System Settings, with Notes turned on and circled in red.',
+  'sync-stickies-between-macs:2': 'The same Stickies note on a MacBook and an iMac, with a different last line on each and the question: which one wins?',
+  'sync-to-do-list-between-macs:0': 'The iCloud list in System Settings, with Reminders turned on and circled in red.',
+  'sync-to-do-list-between-macs:1': 'A checklist called Home and work in Apple Notes, with one line ticked.',
+  'sync-to-do-list-between-macs:2': 'Tic’s Sync settings, with a Dropbox folder chosen and sync turned on for one list out of three.',
+  'claude-to-do-list-mac:0': 'Tic’s AI Agents settings, with Allow AI agents to use Tic turned on and circled in red.',
+  'claude-to-do-list-mac:1': 'The file claude_desktop_config.json with Tic added under mcpServers.',
+  'claude-to-do-list-mac:2': 'A Terminal window with the claude mcp add command for Tic.',
+  'claude-to-do-list-mac:3': 'A chat asking Claude to plan a weekend in Rome, and the list it made in Tic.',
+  'coding-agent-to-do-list:0': 'Tic’s AI Agents settings with Cursor chosen and the Add to Cursor button circled in red.',
+  'coding-agent-to-do-list:1': 'An AGENTS.md file with a line asking the agent to keep its plan in a Tic list.',
+  'coding-agent-to-do-list:2': 'A coding agent working in Terminal beside a Tic list with its finished steps ticked.',
+  'mcp-to-do-list:0': 'A request to add oat milk, the add_tasks tool the assistant picks, and the new line in a Tic list.',
+  'mcp-to-do-list:1': 'A chat where the assistant answers what’s left for today from the list.',
+  'mcp-to-do-list:2': 'Tic’s AI Agents settings, with Allow AI agents to use Tic turned off.',
+  'mcp-to-do-list:3': 'Tic’s AI Agents settings, turned on, with Claude Desktop chosen and its setup ready to copy.',
+  'chatgpt-codex-to-do-list:0': 'Tic’s AI Agents settings, with Allow AI agents to use Tic turned on and circled in red.',
+  'chatgpt-codex-to-do-list:1': 'The file config.toml with a block for Tic.',
+  'chatgpt-codex-to-do-list:2': 'The ChatGPT app, Codex CLI and Codex extension connect to Tic. ChatGPT in a browser doesn’t.',
+  'chatgpt-codex-to-do-list:3': 'A request for a release checklist, and the list it made in Tic.',
+  'sticky-note-over-full-screen-app:0': 'Two spaces side by side: the desktop with a Stickies note on it, and an app in full screen without the note.',
+  'sticky-note-over-full-screen-app:1': 'The menu under a window’s green button, with Fill circled in red.',
+  'sticky-note-over-full-screen-app:2': 'Split View with an app on the left and a narrow list on the right.',
+  'sticky-note-over-full-screen-app:3': 'A pinned Tic list with its options open and Over full-screen apps turned on.',
+  'sticky-notes-screen-edge-mac:0': 'A Mac desktop with three collapsed Stickies notes parked down the right side.',
+  'sticky-notes-screen-edge-mac:1': 'A collapsed Stickies note floating over a browser window and covering its text.',
+  'sticky-notes-screen-edge-mac:2': 'Stage Manager, with recent apps down the left side and one window in the middle.',
+  'emoji-in-sticky-notes-mac:0': 'The Character Viewer beside a Stickies note, with heart typed in the search field and the red heart circled.',
+  'emoji-in-sticky-notes-mac:1': 'A Stickies note where the word heart has emoji suggestions under it.',
+  'emoji-in-sticky-notes-mac:2': 'Three collapsed Stickies notes that start with a cart, a cake and a book emoji.',
+  'hide-notes-when-screen-sharing-mac:0': 'A share window with three choices. A single window called Slides is chosen and circled in red.',
+  'hide-notes-when-screen-sharing-mac:1': 'A window with the button Share This Window in the middle.',
+  'hide-notes-when-screen-sharing-mac:2': 'The Stickies menu with Hide Stickies chosen, Command-H.',
+  'hide-notes-when-screen-sharing-mac:3': 'Notifications in System Settings, turned off for when the display is mirrored or shared.',
+};
+const label = labels[`${g.slug}:${at}`];
+if (at !== 'tic' && !label) throw new Error(`GuideShot: no picture for ${g.slug}, section ${at}`);
+
+const json = `{
+  "mcpServers": {
+    "tic": {
+      "command": "/Applications/Tic.app/…/Tic",
+      "args": ["--mcp"]
+    }
+  }
+}`;
+const toml = `[mcp_servers.tic]
+command = "/Applications/Tic.app/…/Tic"
+args = ["--mcp"]`;
+const allow = (on: boolean, ring = false) => ({ l: 'Allow AI agents to use Tic', s: 'Lets Claude, Cursor and other MCP clients draft and tick your lists.', on, ring });
+const cloud = (hit: string) => [
+  { l: 'Photos', on: true, icon: ['flower-fill', '#f0a020'] as [string, string] },
+  { l: 'Notes', on: true, ring: hit === 'Notes', icon: ['note-fill', '#e8b820'] as [string, string] },
+  { l: 'Reminders', on: true, ring: hit === 'Reminders', icon: ['list-bullets-bold', '#f7821b'] as [string, string] },
+  { l: 'Safari', on: true, icon: ['compass-fill', '#1a7cf0'] as [string, string] },
+];
+---
+
+{at === 'tic' ? (
+  is('sticky-notes-screen-edge-mac:tic') ? <div class="dock-shot"><DockDemo /></div>
+  : is('hide-notes-when-screen-sharing-mac:tic') ? <div class="duo"><Note title="Salary talk" color="purple" private covered tasks={[{ t: 'a' }, { t: 'b' }, { t: 'c' }, { t: 'd' }]} quick={false} width="100%" /><Note {...still} interactive width="100%" /></div>
+  : is('emoji-in-sticky-notes-mac:tic') ? <div class="duo"><Note {...still} interactive width="100%" />
+      <div class="picker" aria-hidden="true"><header><b>Emoji</b><span>Symbols</span></header><div>{['🛒', '📚', '💡', '💼', '🏠', '✈️', '✅', '🎯', '📌', '🗓️', '💪', '🏃'].map((e) => <span>{e}</span>)}</div></div></div>
+  : <div class="demo"><Note {...still} revealed={g.group === 'notes'} pinned={g.group === 'notes'} interactive width="100%" /></div>
+) : (
+  <div class="scene" role="img" aria-label={label}>
+    {is('keep-stickies-on-desktop-mac:0') && <SettingsShot on="General" title="Open at Login" rows={[{ l: 'Calendar', icon: ['calendar-blank-fill', '#e5483d'] }, { l: 'Stickies', icon: ['note-fill', '#e8b820'] }, { l: '', plus: true, ring: true }]} />}
+    {is('keep-stickies-on-desktop-mac:3') && <SettingsShot on="Desktop & Dock" title="Desktop & Stage Manager" rows={[{ l: 'Show items', v: 'On Desktop' }, { l: 'Click wallpaper to reveal desktop', v: 'Only in Stage Manager', ring: true }, { l: 'Stage Manager', on: false }]} />}
+    {is('sync-stickies-between-macs:1') && <SettingsShot on="iCloud" title="Saved to iCloud" rows={cloud('Notes')} />}
+    {is('sync-to-do-list-between-macs:0') && <SettingsShot on="iCloud" title="Saved to iCloud" rows={cloud('Reminders')} />}
+    {is('hide-notes-when-screen-sharing-mac:3') && <SettingsShot on="Notifications" title="Notification Center" rows={[{ l: 'Show previews', v: 'When Unlocked' }, { l: 'When mirroring or sharing the display', v: 'Notifications Off', ring: true }]} />}
+
+    {is('sync-to-do-list-between-macs:2') && <SettingsShot tic on="Sync" rows={[{ l: 'Sync lists between Macs', s: 'Only the lists you choose.', on: true }, { l: 'Dropbox › Tic', icon: ['folder-fill', '#3d9be9'] }, { l: 'Home and work', dot: '#a9dfa3', on: true, ring: true }, { l: 'Client project', dot: '#f5b8cb', on: false }, { l: 'Birthday ideas', dot: '#f8e27a', on: false }]} />}
+    {is('claude-to-do-list-mac:0', 'chatgpt-codex-to-do-list:0') && <SettingsShot tic on="AI Agents" rows={[allow(true, true), { l: 'Client', v: g.slug.startsWith('claude') ? 'Claude Desktop' : 'Codex CLI' }]} buttons={['Copy', 'Open Config File']} />}
+    {is('coding-agent-to-do-list:0') && <SettingsShot tic on="AI Agents" rows={[allow(true), { l: 'Client', v: 'Cursor' }]} buttons={['Add to Cursor', 'Copy', 'Open Config File']} ringButton />}
+    {is('mcp-to-do-list:2') && <SettingsShot tic on="AI Agents" rows={[allow(false, true)]} />}
+    {is('mcp-to-do-list:3') && <SettingsShot tic on="AI Agents" rows={[allow(true), { l: 'Client', v: 'Claude Desktop' }]} code={json} buttons={['Copy', 'Open Config File']} ringButton />}
+
+    {is('keep-stickies-on-desktop-mac:1') && <div class="float"><Sticky width="16em" lines={['This week', 'Pay the electricity bill', 'Book the dentist', 'Plan Friday’s demo']} /><div class="menu"><u>Window</u><div><i style="width:55%" /><i style="width:40%" /><p><Icon name="check-bold" />Float on Top</p><i style="width:62%" /></div></div></div>}
+    {is('keep-stickies-on-desktop-mac:2') && <div class="dockmenu"><div class="menu"><div><span>Keep in Dock</span><span>Open at Login</span><hr /><small>Assign To</small><p><Icon name="check-bold" />All Desktops</p><span>This Desktop</span><span>None</span></div></div>
+      <div class="dockbar"><b style="background:#2f9df4"><Icon name="smiley-fill" /></b><b style="background:#fff;color:#1a7cf0"><Icon name="compass-fill" /></b><b style="background:#38b6f2"><Icon name="envelope-simple-fill" /></b><b class="me" style="background:#fbe64d;color:#8a7a10"><Icon name="note-fill" /></b><b style="background:#85888f"><Icon name="gear-six-fill" /></b></div></div>}
+    {is('sync-stickies-between-macs:0') && <div class="float"><Sticky width="16em" lines={['This week', 'Send slides to Sam', 'Book train home', 'Mark essays']} /><div class="menu"><u>File</u><div><i style="width:42%" /><i style="width:58%" /><p class="pl">Export All to Notes…</p><i style="width:36%" /></div></div></div>}
+    {is('sync-stickies-between-macs:2') && <div class="clash"><div><small>MacBook</small><Sticky width="100%" lines={['This week', 'Send slides', 'Book train: 9:15']} /></div><div><small>iMac</small><Sticky width="100%" lines={['This week', 'Send slides', 'Book train: 11:40']} /></div><span class="say">which one wins?</span></div>}
+    {is('sync-to-do-list-between-macs:1') && <div class="win memo solo"><div class="lights"><i /><i /><i /></div><h4>Home and work</h4>{note.tasks.map((t) => <p class:list={{ d: t.done }}><i>{t.done && <Icon name="check-bold" />}</i>{t.t}</p>)}</div>}
+
+    {is('claude-to-do-list-mac:1') && <div class="term light file"><header><i /><i /><i /><em>claude_desktop_config.json</em></header><pre>{json}</pre></div>}
+    {is('chatgpt-codex-to-do-list:1') && <div class="term light file"><header><i /><i /><i /><em>config.toml</em></header><pre>{toml}</pre></div>}
+    {is('claude-to-do-list-mac:2') && <div class="term file"><header><i /><i /><i /></header><pre><b>$</b>{' claude mcp add tic -- \\\n  "/Applications/Tic.app/Contents/MacOS/Tic" --mcp'}</pre></div>}
+    {is('coding-agent-to-do-list:1') && <div class="term light file"><header><i /><i /><i /><em>AGENTS.md</em></header><pre class="wrap"><b># Planning</b>{'\n\nBefore a task with several steps, write the plan as a Tic list named after the task. Tick each step off in Tic as you finish it.'}</pre></div>}
+    {is('coding-agent-to-do-list:2') && <div class="talk"><div class="term"><header><i /><i /><i /></header><p><b>›</b> add dark mode</p><p class="d">Read the theme code</p><p class="d">Added colour tokens</p><p class="w">Updating the menus…</p></div><Note {...still} width="16.5em" /></div>}
+
+    {is('claude-to-do-list-mac:3') && <div class="talk"><div class="chat"><p class="me">Plan a weekend in Rome and put it in a new Tic list, with packing as subtasks.</p><p>Done. It’s called “Rome weekend”.</p></div><Note {...still} width="16.5em" /></div>}
+    {is('chatgpt-codex-to-do-list:3') && <div class="talk"><div class="chat"><p class="me">Make a Tic list for this release, with the checks as subtasks.</p><p>Done. The version bump is ticked already.</p></div><Note {...still} width="16em" /></div>}
+    {is('mcp-to-do-list:0') && <div class="talk"><div class="chat"><p class="me">Add oat milk to my groceries list.</p><p class="tool"><Icon name="wrench-fill" />add_tasks</p><p>Added.</p></div><Note title="Groceries" icon="🛒" color="green" tasks={[{ t: 'Bread', done: true }, { t: 'Lemons' }, { t: 'Oat milk', hover: true }]} quick={false} width="15em" /></div>}
+    {is('mcp-to-do-list:1') && <div class="talk"><div class="chat"><p class="me">What’s left for today?</p><p>Two things: finish the first draft of the launch post, and book the dentist.</p></div><Note {...still} width="16.5em" /></div>}
+    {is('chatgpt-codex-to-do-list:2') && <div class="reach"><ul><li>ChatGPT app</li><li>Codex CLI</li><li>Codex extension</li><li class="no">ChatGPT in a browser</li></ul>
+      <svg viewBox="0 0 100 200" preserveAspectRatio="none" fill="none" stroke="#3b6ea8" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"><path vector-effect="non-scaling-stroke" d="M2 25C60 25 40 88 98 92M2 75C50 75 50 98 98 100M2 125C50 125 50 110 98 108" /></svg>
+      <Note {...still} tasks={note.tasks.slice(0, 4)} width="100%" /></div>}
+
+    {is('sticky-note-over-full-screen-app:0') && <div class="spaces"><div><div class="sp"><Sticky width="8.6em" lines={['Talking points', 'Start with why']} /><em class="penring" set:html={pen.ring} /></div><small>Desktop</small></div><div><div class="sp dark"><b>Release 2.4</b><i /><i /></div><small>App in full screen</small></div><span class="say"><em set:html={pen.up} />your note is still here</span></div>}
+    {is('sticky-note-over-full-screen-app:1') && <div class="green"><div class="win"><div class="lights"><i /><i /><i /></div><b style="width:46%" /><i style="width:82%" /><i style="width:74%" /><i style="width:60%" /></div>
+      <div class="menu"><div><small>Move &amp; Resize</small><div class="lay"><s class="l" /><s class="r" /><s class="t" /><s class="b" /></div><small>Fill &amp; Arrange</small><div class="lay"><s class="f"><em class="penring" set:html={pen.ring} /></s><s class="l" /><s class="r" /><s class="t" /></div><hr /><span class="pl">Full Screen<Icon name="caret-right-bold" /></span></div></div></div>}
+    {is('sticky-note-over-full-screen-app:2') && <div class="split"><div><b style="width:52%" /><i style="width:88%" /><i style="width:80%" /><i style="width:84%" /><i style="width:48%" /><i style="width:78%" /></div><s /><div class="ls"><strong>Talking points</strong>{['Start with why', 'Show the demo', 'Ask for questions'].map((t) => <p><Icon name="circle" />{t}</p>)}</div></div>}
+    {is('sticky-note-over-full-screen-app:3') && <div class="opts"><Note {...still} tasks={note.tasks.slice(0, 4)} revealed pinned width="19em" /><div class="menu"><div>{([['drop', 'Glass', 0], ['eye-slash', 'Hide completed', 0], ['arrow-line-down', 'Move completed to bottom', 0], ['arrows-out-simple', 'Over full-screen apps', 1], ['lock-simple', 'Private', 0]] as [string, string, number][]).map(([n, l, on]) => <div class="op"><Icon name={n} />{l}<span><i class:list={['sw', { on }]} />{on ? <em class="penring" set:html={pen.ring} /> : null}</span></div>)}</div></div></div>}
+
+    {is('sticky-notes-screen-edge-mac:0') && <Desk app="Stickies" menus={['File', 'Edit', 'Font']} scene="sand" label=""><div class="web low"><header><i /><i /><i /><span /></header><b style="width:62%" />{[92, 86, 90, 58].map((w) => <i style={`width:${w}%`} />)}<u /></div><div class="rolls">{['Groceries', 'Call the bank back', 'Gift ideas'].map((t, i) => <span class="roll" style={`--c:${['#fbe64d', '#f7bcd0', '#b9e3f5'][i]}`}>{t}</span>)}</div></Desk>}
+    {is('sticky-notes-screen-edge-mac:1') && <div class="cover"><div class="web"><header><i /><i /><i /><span /></header><b style="width:62%" />{[92, 86, 90, 58, 88, 76].map((w) => <i style={`width:${w}%`} />)}</div><span class="roll" style="--c:#f7bcd0">Call the bank back<em class="penring" set:html={pen.ringwide} /></span><span class="say">in the way</span></div>}
+    {is('sticky-notes-screen-edge-mac:2') && <Desk app="Safari" menus={['File', 'Edit', 'View']} scene="dusk" label=""><div class="stage">{['#38b6f2', '#fbe64d', '#e5483d'].map((c) => <span><i /><i /><b style={`background:${c}`} /></span>)}</div><div class="web mid"><header><i /><i /><i /><span /></header><b style="width:62%" />{[92, 86, 90, 58].map((w) => <i style={`width:${w}%`} />)}<u /></div></Desk>}
+
+    {is('emoji-in-sticky-notes-mac:0') && <div class="viewer"><Sticky width="100%" lines={['Mum’s birthday', 'Book the table', 'Order the cake']}><p class="caret">&nbsp;</p></Sticky><div class="win cv"><div class="field"><Icon name="magnifying-glass" />heart<Icon name="x-circle-fill" /></div><div class="cv-grid"><span class="hit">❤️<em class="penring" set:html={pen.ring} /><span class="say"><em set:html={pen.up} />click to add it</span></span><span>🧡</span><span>💛</span><span>💚</span><span>💙</span><span>💜</span></div><div class="cats">{['clock', 'smiley', 'hand-waving', 'paw-print', 'coffee', 'airplane-tilt', 'lightbulb', 'flag'].map((n) => <Icon name={n} />)}</div></div></div>}
+    {is('emoji-in-sticky-notes-mac:1') && <div class="suggest"><Sticky width="17em" lines={['Card for Mum', 'See you on Sunday']}><p><mark>heart</mark></p></Sticky><div class="pop"><b>❤️</b><span>💛</span><span>💙</span><span>💘</span></div></div>}
+    {is('emoji-in-sticky-notes-mac:2') && <div class="rolls loose">{['🛒 Groceries', '🎂 Mum’s birthday', '📚 Books to read'].map((t, i) => <span class="roll" style={`--c:${['#fbe64d', '#f7bcd0', '#b9e3f5'][i]}`}>{t}</span>)}</div>}
+
+    {is('hide-notes-when-screen-sharing-mac:0') && <div class="win share"><h4>Choose what to share</h4><div class="tiles"><div><span class="th wall"><i class="nt" /><i class="nt b" /></span>Entire screen</div><div class="on"><span class="th"><b /><i /><i /></span><span>Slides<em class="penring" set:html={pen.ringwide} /></span></div><div><span class="th"><i /><i /><i /></span>Browser</div></div><div class="btns"><span>Cancel</span><span class="pri">Share</span></div></div>}
+    {is('hide-notes-when-screen-sharing-mac:1') && <div class="cover"><div class="web dim"><header><i /><i /><i /><span /></header><b style="width:62%" />{[92, 86, 90, 58, 88, 76].map((w) => <i style={`width:${w}%`} />)}</div><span class="thiswin"><Icon name="screencast-fill" />Share This Window</span></div>}
+    {is('hide-notes-when-screen-sharing-mac:2') && <div class="float"><Sticky width="15em" lines={['Before the call', 'Ask about the budget', 'Don’t mention the move']} /><div class="menu"><u>Stickies</u><div><i style="width:52%" /><i style="width:38%" /><p class="pl">Hide Stickies<kbd>⌘H</kbd></p><span class="pl">Hide Others<kbd>⌥⌘H</kbd></span><span class="pl">Show All</span></div></div></div>}
+  </div>
+)}

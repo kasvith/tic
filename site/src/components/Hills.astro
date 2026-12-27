@@ -1,0 +1,18 @@
+---
+// The wallpaper in the guides' pictures, at different times of day.
+interface Props { scene: keyof typeof sky }
+const sky = {
+  day: ['#bcd4e4', '#f6ead2', '#9dbccb', '#6f9da3', '#437a78', '#285755'],
+  dusk: ['#f0c9a4', '#fdf0d8', '#dd9c86', '#b56f78', '#7b4b67', '#472f50'],
+  night: ['#263a5e', '#e9e6d6', '#2f4a70', '#27405f', '#1c304b', '#132238'],
+  field: ['#d8e6d2', '#fbf3cf', '#b4cf9d', '#86b077', '#55875a', '#2f5e43'],
+  sand: ['#cfe3e8', '#fff6de', '#ead9b6', '#d9bd8c', '#bd9763', '#8a6b48'],
+};
+const c = sky[Astro.props.scene];
+---
+
+<svg class="hills" viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice">
+    <rect width="800" height="500" fill={c[0]} /><circle cx="630" cy="130" r="40" fill={c[1]} />
+    <path fill={c[2]} d="M0 266C90 220 170 206 262 244S430 292 520 244 690 180 800 226V500H0Z" /><path fill={c[3]} d="M0 336C120 282 220 298 320 332S520 366 620 316 740 282 800 298V500H0Z" />
+    <path fill={c[4]} d="M0 396C110 366 190 358 300 392S500 436 610 390 750 362 800 372V500H0Z" /><path fill={c[5]} d="M0 454C140 412 260 430 380 452S640 464 800 428V500H0Z" />
+  </svg>

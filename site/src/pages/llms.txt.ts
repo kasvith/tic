@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { site, release, features, shortcuts, faqs } from '../data/site';
 import { competitors, comparePath } from '../data/compare';
-import { guides, guidePath } from '../data/guides';
+import { guides, guidePath, plain } from '../data/guides';
 import { llmsOverview } from '../data/llms';
 
 // llms.txt (https://llmstxt.org): a curated Markdown fact sheet for LLMs, built from the same data as
@@ -20,7 +20,7 @@ export const GET: APIRoute = () => {
     ...(release?.notes.length ? [`## What’s new in ${release.version}`, '', ...release.notes.map((n) => `- ${n}`), ''] : []),
     '## Guides',
     '',
-    ...guides.map((g) => `- [${g.h1}](${site.url}${guidePath(g)}): ${[g.answer, g.intro].filter(Boolean).join(' ')}`),
+    ...guides.map((g) => `- [${g.h1}](${site.url}${guidePath(g)}): ${plain([g.answer, g.intro].filter(Boolean).join(' '))}`),
     '',
     '## Comparisons',
     '',

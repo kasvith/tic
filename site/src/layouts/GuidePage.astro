@@ -1,0 +1,54 @@
+---
+// A guide with its own page: the trail, title, byline, answer, table of ways and questions come from its entry in
+// src/data/guides.ts. The page passes its top picture (slot "hero") and the sections in between.
+import '../styles/guide.css';
+import Site from './Site.astro';
+import Crumbs from '../components/Crumbs.astro';
+import GuideTable from '../components/GuideTable.astro';
+import { site } from '../data/site';
+import { competitors, comparePath } from '../data/compare';
+import { guides, guidePath, html, tidy, type Guide } from '../data/guides';
+import { guideLd } from '../data/guideLd';
+
+interface Props {
+  g: Guide;
+  /** Where each row of the table links to, when it's the page's list of ways: it then sits at the top. */
+  anchors?: string[];
+}
+const { g, anchors } = Astro.props;
+const next = guides[(guides.indexOf(g) + 1) % guides.length];
+const versus = competitors.filter((c) => g.compare.includes(c.slug));
+const date = new Date(g.modified).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<Site title={g.title} description={g.description} jsonLd={guideLd(g)}>
+  <article class="post">
+    <Crumbs here={g.short} />
+    <div class="row head">
+      <div class="txt">
+        <h1 set:html={tidy(g.h1)} />
+        <p class="by"><img src="/kasun.webp" alt="" width="44" height="44" /><span>By <a href={site.author.url}>Kasun</a>, who makes Tic<br /><time datetime={g.modified}>Updated {date}</time></span></p>
+        <p class="lead" set:html={html(g.answer)} />
+        {g.intro && <p set:html={html(g.intro)} />}
+      </div>
+      <slot name="hero" />
+    </div>
+
+    {anchors && <GuideTable table={g.table!} anchors={anchors} />}
+
+    <slot />
+
+    <h2>Common questions</h2>
+    <div class="qs">{g.faqs.map((f) => <div><h3 set:html={tidy(f.q)} /><p set:html={html(f.a)} /></div>)}</div>
+
+    <p class="next">Something here doesn’t match your Mac? <a href={`${site.repo}/issues`}>Tell me on GitHub</a> and I’ll fix it.<br />Next: <a href={guidePath(next)}>{next.h1}</a>{versus.length > 0 && <><br />Compare: {versus.map((c, i) => <>{i > 0 && ', '}<a href={comparePath(c)}>Tic vs {c.name}</a></>)}</>}</p>
+  </article>
+</Site>
+
+<script>
+  // Tasks in a Tic note tick when clicked.
+  document.addEventListener('click', (event) => {
+    const check = (event.target as Element).closest('button.cb');
+    if (check) check.setAttribute('aria-pressed', String(check.closest('.task')!.toggleAttribute('data-done')));
+  });
+</script>

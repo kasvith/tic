@@ -1,0 +1,13 @@
+---
+// A Mac desktop: wallpaper and menu bar, with whatever is on it as the slot.
+import Hills from './Hills.astro';
+import Icon from './Icon.astro';
+interface Props { app: string; menus: string[]; scene: 'day' | 'dusk' | 'night' | 'field' | 'sand'; label: string }
+const { app, menus, scene, label } = Astro.props;
+---
+
+<div class="desk" role="img" aria-label={label}>
+  <Hills scene={scene} />
+  <div class="menubar"><Icon name="apple-logo-fill" /><b>{app}</b>{menus.map((m, i) => <span class:list={{ wide: i > 2 }}>{m}</span>)}<i /><Icon name="wifi-high-bold" /><Icon name="battery-high" /><span>Fri 9:41</span></div>
+  <slot />
+</div>
